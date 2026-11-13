@@ -3,7 +3,6 @@ using System.Drawing.Text;
 
 namespace FitZoneGym.Controls
 {
-
     public class NavButton : Button
     {
         private bool _hover;

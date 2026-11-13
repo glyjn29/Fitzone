@@ -9,7 +9,7 @@ A simplified C# Windows Forms gym membership management system using SQLite.
 - Membership plans
 - Membership registration and renewal
 - Payment recording
-- Local SQLite database
+- Service-based SQL Server LocalDB database (`Gymora.mdf`)
 
 Advanced feature forms have been removed from this basic edition: staff management, freezing/reactivation, invoices, prorated billing, reports, settings, and backup screens.
 
@@ -17,14 +17,16 @@ Advanced feature forms have been removed from this basic edition: staff manageme
 - Windows
 - Visual Studio 2022 or newer
 - .NET desktop development workload
-- Internet connection on first build to restore the SQLite NuGet package
+- SQL Server LocalDB (kasama sa Visual Studio "Data storage and processing" workload)
+- Internet connection on first build to restore the NuGet packages
 
 ## Run
 1. Extract the ZIP.
 2. Open `FitZoneGym.csproj` in Visual Studio.
 3. Restore NuGet packages.
 4. Press F5.
-5. The app creates its database on first run at `%LocalAppData%\FitZoneGym\fitzone.db`.
+5. The app creates `Gymora.mdf` in the project folder on first run (sa %LocalAppData%\FitZoneGym kung installed na ang app). Add it in Server Explorer: Add Connection > Microsoft SQL Server Database File.
+6. Kung may lumang `%LocalAppData%\FitZoneGym\fitzone.db`, itatanong ng app kung ililipat ang data sa Gymora.mdf.
 
 ## Demo accounts
 - Administrator: `admin` / `Admin@123`

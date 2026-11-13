@@ -15,7 +15,6 @@ namespace FitZoneGym.Services
     public static class WalkInService
     {
         public const string StampFormat = "yyyy-MM-dd HH:mm:ss";
-        public static readonly string[] Methods = { "Cash", "GCash", "Card", "Other" };
 
         private static string Stamp(DateTime d) => d.ToString(StampFormat, CultureInfo.InvariantCulture);
         private static DateTime Parse(object v) => DateTime.ParseExact(Db.S(v), StampFormat, CultureInfo.InvariantCulture);
@@ -47,7 +46,7 @@ namespace FitZoneGym.Services
             if (name.Length > 100) throw new ValidationException("Client name is too long.");
 
             using var s = new DbSession(true);
-            if (Convert.ToInt32(s.Scalar("SELECT COUNT(*) FROM WalkInVisits WHERE Status = 'Inside' AND ClientName = @p0 COLLATE NOCASE", name)) > 0)
+            if (Convert.ToInt32(s.Scalar("SELECT COUNT(*) FROM WalkInVisits WHERE Status = 'Inside' AND ClientName = @p0", name)) > 0)
                 throw new ValidationException(name + " is already checked in.");
 
             decimal rate = Rate;
@@ -57,7 +56,6 @@ namespace FitZoneGym.Services
                      VALUES (@p0,@p1,@p2,@p3,'Inside',@p4)",
                 name, string.IsNullOrWhiteSpace(contact) ? null : contact.Trim(), Stamp(DateTime.Now), rate,
                 Session.UserId == 0 ? (object)null : Session.UserId);
-            Audit.Log(s, "Walk-in check-in", name);
             s.Commit();
         }
 
@@ -71,11 +69,11 @@ namespace FitZoneGym.Services
         {
             Session.Require(Perm.ManageWalkIns);
             return DbSession.Q(@"SELECT VisitID, ClientName, TimeIn, TimeOut, HoursCharged, Amount, PaymentMethod, Status
-                                 FROM WalkInVisits WHERE Status <> 'Inside' AND SUBSTR(TimeIn,1,10) = @p0 ORDER BY VisitID DESC", Db.D(DateTime.Today));
+                                 FROM WalkInVisits WHERE Status <> 'Inside' AND SUBSTRING(TimeIn,1,10) = @p0 ORDER BY VisitID DESC", Db.D(DateTime.Today));
         }
 
         public static decimal TodayTotal() =>
-            Db.ToDec(DbSession.V("SELECT IFNULL(SUM(Amount),0) FROM WalkInVisits WHERE Status = 'Completed' AND SUBSTR(TimeIn,1,10) = @p0", Db.D(DateTime.Today)));
+            Db.ToDec(DbSession.V("SELECT ISNULL(SUM(Amount),0) FROM WalkInVisits WHERE Status = 'Completed' AND SUBSTRING(TimeIn,1,10) = @p0", Db.D(DateTime.Today)));
 
         public static WalkInBill Preview(int visitId)
         {
@@ -105,7 +103,6 @@ namespace FitZoneGym.Services
                 string.IsNullOrWhiteSpace(reference) ? null : reference.Trim(),
                 Session.UserId == 0 ? (object)null : Session.UserId);
             string name = Db.S(v["ClientName"]);
-            Audit.Log(s, "Walk-in check-out", name + ": " + bill.Hours + " hr x " + bill.Rate.ToString("N2") + " = " + bill.Amount.ToString("N2") + " via " + method);
             s.Commit();
         }
 
@@ -118,7 +115,6 @@ namespace FitZoneGym.Services
             if (v == null) throw new ValidationException("Visit not found.");
             if (Db.S(v["Status"]) == "Voided") throw new ValidationException("This visit is already voided.");
             s.Exec("UPDATE WalkInVisits SET Status = 'Voided', VoidReason = @p1 WHERE VisitID = @p0", visitId, reason.Trim());
-            Audit.Log(s, "Walk-in voided", Db.S(v["ClientName"]) + ": " + reason.Trim());
             s.Commit();
         }
     }

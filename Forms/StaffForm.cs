@@ -1,10 +1,8 @@
-using System.Data;
 using FitZoneGym.Data;
 using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class StaffForm : ShellForm
     {
         protected override string NavKey { get { return "staff"; } }
@@ -54,21 +52,6 @@ namespace FitZoneGym.Forms
                                     Db.S(row.Cells["Role"].Value), Db.S(row.Cells["Status"].Value) == "Active");
             using (f)
                 if (f.ShowDialog(this) == DialogResult.OK) LoadStaff();
-        }
-
-        private void headerPanel_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void dgvStaff_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-
-        }
-
-        private void tabAccounts_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

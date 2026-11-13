@@ -4,7 +4,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Controls
 {
-
     public class MemberPicker : FlowLayoutPanel
     {
         private readonly TextBox _text = Ui.Input(220);

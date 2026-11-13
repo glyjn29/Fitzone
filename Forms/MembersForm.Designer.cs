@@ -40,27 +40,14 @@ namespace FitZoneGym.Forms
             ((System.ComponentModel.ISupportInitialize)dgvMembers).BeginInit();
             footerPanel.SuspendLayout();
             SuspendLayout();
-            // 
-            // contentPanel
-            // 
             contentPanel.Controls.Add(mainLayout);
             contentPanel.Size = new Size(1030, 636);
-            // 
-            // headerPanel
-            // 
             headerPanel.Controls.Add(btnAdd);
             headerPanel.Size = new Size(1030, 56);
             headerPanel.Controls.SetChildIndex(titleLabel, 0);
             headerPanel.Controls.SetChildIndex(btnAdd, 0);
-            // 
-            // titleLabel
-            // 
             titleLabel.Size = new Size(994, 48);
             titleLabel.Text = "Members";
-            titleLabel.Click += titleLabel_Click;
-            // 
-            // mainLayout
-            // 
             mainLayout.BackColor = Color.FromArgb(24, 25, 33);
             mainLayout.ColumnCount = 1;
             mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -76,9 +63,6 @@ namespace FitZoneGym.Forms
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
             mainLayout.Size = new Size(998, 604);
             mainLayout.TabIndex = 0;
-            // 
-            // toolbarPanel
-            // 
             toolbarPanel.BackColor = Color.FromArgb(24, 25, 33);
             toolbarPanel.Controls.Add(lblSearch);
             toolbarPanel.Controls.Add(txtSearch);
@@ -89,9 +73,6 @@ namespace FitZoneGym.Forms
             toolbarPanel.Name = "toolbarPanel";
             toolbarPanel.Size = new Size(992, 61);
             toolbarPanel.TabIndex = 0;
-            // 
-            // lblSearch
-            // 
             lblSearch.AutoSize = true;
             lblSearch.Font = new Font("Segoe UI", 8.5F);
             lblSearch.ForeColor = Color.FromArgb(152, 155, 172);
@@ -100,9 +81,6 @@ namespace FitZoneGym.Forms
             lblSearch.Size = new Size(61, 23);
             lblSearch.TabIndex = 0;
             lblSearch.Text = "Search";
-            // 
-            // txtSearch
-            // 
             txtSearch.BackColor = Color.FromArgb(46, 47, 60);
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Font = new Font("Segoe UI", 9.5F);
@@ -113,9 +91,6 @@ namespace FitZoneGym.Forms
             txtSearch.Size = new Size(320, 33);
             txtSearch.TabIndex = 1;
             txtSearch.KeyDown += txtSearch_KeyDown;
-            // 
-            // lblFilter
-            // 
             lblFilter.AutoSize = true;
             lblFilter.Font = new Font("Segoe UI", 8.5F);
             lblFilter.ForeColor = Color.FromArgb(152, 155, 172);
@@ -124,9 +99,6 @@ namespace FitZoneGym.Forms
             lblFilter.Size = new Size(155, 23);
             lblFilter.TabIndex = 2;
             lblFilter.Text = "Membership status";
-            // 
-            // cboFilter
-            // 
             cboFilter.BackColor = Color.FromArgb(46, 47, 60);
             cboFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cboFilter.FlatStyle = FlatStyle.Flat;
@@ -138,9 +110,6 @@ namespace FitZoneGym.Forms
             cboFilter.Size = new Size(170, 33);
             cboFilter.TabIndex = 3;
             cboFilter.SelectedIndexChanged += cboFilter_SelectedIndexChanged;
-            // 
-            // btnSearch
-            // 
             btnSearch.BackColor = Color.FromArgb(255, 106, 0);
             btnSearch.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
             btnSearch.FlatAppearance.BorderSize = 0;
@@ -158,9 +127,6 @@ namespace FitZoneGym.Forms
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = false;
             btnSearch.Click += btnSearch_Click;
-            // 
-            // dgvMembers
-            // 
             dgvMembers.AllowUserToAddRows = false;
             dgvMembers.AllowUserToDeleteRows = false;
             dgvMembers.AllowUserToResizeRows = false;
@@ -206,12 +172,8 @@ namespace FitZoneGym.Forms
             dgvMembers.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvMembers.Size = new Size(992, 472);
             dgvMembers.TabIndex = 1;
-            dgvMembers.CellContentClick += dgvMembers_CellContentClick;
             dgvMembers.CellDoubleClick += dgvMembers_CellDoubleClick;
             dgvMembers.SelectionChanged += dgvMembers_SelectionChanged;
-            // 
-            // footerPanel
-            // 
             footerPanel.BackColor = Color.FromArgb(24, 25, 33);
             footerPanel.Controls.Add(btnEdit);
             footerPanel.Controls.Add(btnToggle);
@@ -221,9 +183,6 @@ namespace FitZoneGym.Forms
             footerPanel.Name = "footerPanel";
             footerPanel.Size = new Size(992, 44);
             footerPanel.TabIndex = 2;
-            // 
-            // btnEdit
-            // 
             btnEdit.BackColor = Color.FromArgb(255, 106, 0);
             btnEdit.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
             btnEdit.FlatAppearance.BorderSize = 0;
@@ -241,9 +200,6 @@ namespace FitZoneGym.Forms
             btnEdit.Text = "View / Edit";
             btnEdit.UseVisualStyleBackColor = false;
             btnEdit.Click += btnEdit_Click;
-            // 
-            // btnToggle
-            // 
             btnToggle.BackColor = Color.FromArgb(46, 47, 60);
             btnToggle.FlatAppearance.BorderColor = Color.FromArgb(58, 60, 76);
             btnToggle.FlatAppearance.MouseDownBackColor = Color.FromArgb(46, 47, 60);
@@ -259,9 +215,6 @@ namespace FitZoneGym.Forms
             btnToggle.Text = "Deactivate";
             btnToggle.UseVisualStyleBackColor = false;
             btnToggle.Click += btnToggle_Click;
-            // 
-            // lblCount
-            // 
             lblCount.AutoSize = true;
             lblCount.Font = new Font("Segoe UI", 9.5F);
             lblCount.ForeColor = Color.FromArgb(152, 155, 172);
@@ -269,9 +222,6 @@ namespace FitZoneGym.Forms
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(0, 25);
             lblCount.TabIndex = 2;
-            // 
-            // btnAdd
-            // 
             btnAdd.BackColor = Color.FromArgb(255, 106, 0);
             btnAdd.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
             btnAdd.FlatAppearance.BorderSize = 0;
@@ -289,9 +239,6 @@ namespace FitZoneGym.Forms
             btnAdd.Text = "+ Add Member";
             btnAdd.UseVisualStyleBackColor = false;
             btnAdd.Click += btnAdd_Click;
-            // 
-            // MembersForm
-            // 
             AutoScaleDimensions = new SizeF(144F, 144F);
             ClientSize = new Size(1280, 760);
             Name = "MembersForm";

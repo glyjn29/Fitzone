@@ -4,7 +4,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class PaymentsForm : ShellForm
     {
         private DataTable _open = new DataTable();

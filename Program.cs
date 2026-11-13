@@ -1,6 +1,5 @@
 using FitZoneGym.Data;
 using FitZoneGym.Forms;
-using FitZoneGym.Services;
 
 namespace FitZoneGym
 {
@@ -16,7 +15,8 @@ namespace FitZoneGym
             }
             catch (Exception ex)
             {
-                MessageBox.Show("The database could not be opened or created.\n\n" + ex.Message,
+                MessageBox.Show("The database (Gymora.mdf) could not be opened or created.\n\n" + ex.Message +
+                    "\n\nTiyaking naka-install ang SQL Server LocalDB (kasama sa Visual Studio).",
                     "FITZONE GYM", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }

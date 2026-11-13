@@ -4,7 +4,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class RegistrationForm : ShellForm
     {
         private DataTable _plans = new DataTable();
@@ -72,7 +71,7 @@ namespace FitZoneGym.Forms
                 else
                 {
                     var plan = PlanService.Get(cur.PlanId);
-                    lblInfo.Text = "Current plan: " + plan.PlanName + "   |   Status: " + cur.State + "\nExpiration: " + Ui.Date(cur.ExpirationDate);
+                    lblInfo.Text = "Current plan: " + plan.PlanName + "   |   Status: " + (cur.State == MembershipState.Frozen ? "Paused" : cur.State.ToString()) + "\nExpiration: " + Ui.Date(cur.ExpirationDate);
                     rbRenew.Checked = true;
                 }
                 var hist = MembershipService.RenewalHistory(id);

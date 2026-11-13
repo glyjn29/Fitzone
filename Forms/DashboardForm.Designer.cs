@@ -15,7 +15,6 @@ namespace FitZoneGym.Forms
 
         #region Windows Form Designer generated code
 
-        /// <summary>Designer generated: do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
             mainLayout = new TableLayoutPanel();
@@ -56,24 +55,11 @@ namespace FitZoneGym.Forms
             cardActivity.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvActivity).BeginInit();
             SuspendLayout();
-            // 
-            // contentPanel
-            // 
             contentPanel.Controls.Add(mainLayout);
             contentPanel.Size = new Size(1050, 670);
-            // 
-            // headerPanel
-            // 
             headerPanel.Size = new Size(1050, 56);
-            // 
-            // titleLabel
-            // 
             titleLabel.Size = new Size(1014, 48);
             titleLabel.Text = "Dashboard";
-            titleLabel.Click += titleLabel_Click;
-            // 
-            // mainLayout
-            // 
             mainLayout.BackColor = Color.FromArgb(24, 25, 33);
             mainLayout.ColumnCount = 2;
             mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38F));
@@ -91,9 +77,6 @@ namespace FitZoneGym.Forms
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 45F));
             mainLayout.Size = new Size(1018, 638);
             mainLayout.TabIndex = 0;
-            // 
-            // cardsLayout
-            // 
             cardsLayout.BackColor = Color.FromArgb(24, 25, 33);
             cardsLayout.ColumnCount = 4;
             mainLayout.SetColumnSpan(cardsLayout, 2);
@@ -113,9 +96,6 @@ namespace FitZoneGym.Forms
             cardsLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             cardsLayout.Size = new Size(1018, 100);
             cardsLayout.TabIndex = 0;
-            // 
-            // pnlTotal
-            // 
             pnlTotal.CornerRadius = 14;
             pnlTotal.AccentBar = Color.FromArgb(255, 106, 0);
             pnlTotal.BackColor = Color.FromArgb(35, 36, 47);
@@ -128,9 +108,6 @@ namespace FitZoneGym.Forms
             pnlTotal.Padding = new Padding(22, 14, 10, 10);
             pnlTotal.Size = new Size(242, 100);
             pnlTotal.TabIndex = 0;
-            // 
-            // lblTotalValue
-            // 
             lblTotalValue.ForeColor = Color.FromArgb(244, 244, 248);
             lblTotalValue.Dock = DockStyle.Fill;
             lblTotalValue.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -140,9 +117,6 @@ namespace FitZoneGym.Forms
             lblTotalValue.TabIndex = 0;
             lblTotalValue.Text = "0";
             lblTotalValue.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblTotalCaption
-            // 
             lblTotalCaption.ForeColor = Color.FromArgb(152, 155, 172);
             lblTotalCaption.Dock = DockStyle.Top;
             lblTotalCaption.Font = new Font("Segoe UI", 10F);
@@ -151,9 +125,6 @@ namespace FitZoneGym.Forms
             lblTotalCaption.Size = new Size(218, 24);
             lblTotalCaption.TabIndex = 1;
             lblTotalCaption.Text = "Total Members";
-            // 
-            // pnlActive
-            // 
             pnlActive.CornerRadius = 14;
             pnlActive.AccentBar = Color.FromArgb(34, 197, 94);
             pnlActive.BackColor = Color.FromArgb(35, 36, 47);
@@ -166,9 +137,6 @@ namespace FitZoneGym.Forms
             pnlActive.Padding = new Padding(22, 14, 10, 10);
             pnlActive.Size = new Size(242, 100);
             pnlActive.TabIndex = 1;
-            // 
-            // lblActiveValue
-            // 
             lblActiveValue.ForeColor = Color.FromArgb(244, 244, 248);
             lblActiveValue.Dock = DockStyle.Fill;
             lblActiveValue.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -178,9 +146,6 @@ namespace FitZoneGym.Forms
             lblActiveValue.TabIndex = 0;
             lblActiveValue.Text = "0";
             lblActiveValue.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblActiveCaption
-            // 
             lblActiveCaption.ForeColor = Color.FromArgb(152, 155, 172);
             lblActiveCaption.Dock = DockStyle.Top;
             lblActiveCaption.Font = new Font("Segoe UI", 10F);
@@ -189,9 +154,6 @@ namespace FitZoneGym.Forms
             lblActiveCaption.Size = new Size(218, 24);
             lblActiveCaption.TabIndex = 1;
             lblActiveCaption.Text = "Active";
-            // 
-            // pnlFrozen
-            // 
             pnlFrozen.CornerRadius = 14;
             pnlFrozen.AccentBar = Color.FromArgb(250, 176, 5);
             pnlFrozen.BackColor = Color.FromArgb(35, 36, 47);
@@ -204,9 +166,6 @@ namespace FitZoneGym.Forms
             pnlFrozen.Padding = new Padding(22, 14, 10, 10);
             pnlFrozen.Size = new Size(242, 100);
             pnlFrozen.TabIndex = 2;
-            // 
-            // lblFrozenValue
-            // 
             lblFrozenValue.ForeColor = Color.FromArgb(244, 244, 248);
             lblFrozenValue.Dock = DockStyle.Fill;
             lblFrozenValue.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -216,9 +175,6 @@ namespace FitZoneGym.Forms
             lblFrozenValue.TabIndex = 0;
             lblFrozenValue.Text = "0";
             lblFrozenValue.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblFrozenCaption
-            // 
             lblFrozenCaption.ForeColor = Color.FromArgb(152, 155, 172);
             lblFrozenCaption.Dock = DockStyle.Top;
             lblFrozenCaption.Font = new Font("Segoe UI", 10F);
@@ -227,9 +183,6 @@ namespace FitZoneGym.Forms
             lblFrozenCaption.Size = new Size(218, 24);
             lblFrozenCaption.TabIndex = 1;
             lblFrozenCaption.Text = "Frozen";
-            // 
-            // pnlExpired
-            // 
             pnlExpired.CornerRadius = 14;
             pnlExpired.AccentBar = Color.FromArgb(239, 68, 68);
             pnlExpired.BackColor = Color.FromArgb(35, 36, 47);
@@ -242,9 +195,6 @@ namespace FitZoneGym.Forms
             pnlExpired.Padding = new Padding(22, 14, 10, 10);
             pnlExpired.Size = new Size(244, 100);
             pnlExpired.TabIndex = 3;
-            // 
-            // lblExpiredValue
-            // 
             lblExpiredValue.ForeColor = Color.FromArgb(244, 244, 248);
             lblExpiredValue.Dock = DockStyle.Fill;
             lblExpiredValue.Font = new Font("Segoe UI", 24F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -254,9 +204,6 @@ namespace FitZoneGym.Forms
             lblExpiredValue.TabIndex = 0;
             lblExpiredValue.Text = "0";
             lblExpiredValue.TextAlign = ContentAlignment.MiddleLeft;
-            // 
-            // lblExpiredCaption
-            // 
             lblExpiredCaption.ForeColor = Color.FromArgb(152, 155, 172);
             lblExpiredCaption.Dock = DockStyle.Top;
             lblExpiredCaption.Font = new Font("Segoe UI", 10F);
@@ -265,9 +212,6 @@ namespace FitZoneGym.Forms
             lblExpiredCaption.Size = new Size(220, 24);
             lblExpiredCaption.TabIndex = 1;
             lblExpiredCaption.Text = "Expired";
-            // 
-            // cardChart
-            // 
             cardChart.CornerRadius = 14;
             cardChart.BackColor = Color.FromArgb(35, 36, 47);
             cardChart.Controls.Add(donutChart);
@@ -279,9 +223,6 @@ namespace FitZoneGym.Forms
             cardChart.Padding = new Padding(14);
             cardChart.Size = new Size(374, 277);
             cardChart.TabIndex = 1;
-            // 
-            // donutChart
-            // 
             donutChart.BackColor = Color.FromArgb(35, 36, 47);
             donutChart.Dock = DockStyle.Fill;
             donutChart.Font = new Font("Segoe UI", 8F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -289,10 +230,6 @@ namespace FitZoneGym.Forms
             donutChart.Name = "donutChart";
             donutChart.Size = new Size(346, 219);
             donutChart.TabIndex = 0;
-            donutChart.Click += donutChart_Click;
-            // 
-            // lblChartTitle
-            // 
             lblChartTitle.ForeColor = Color.FromArgb(244, 244, 248);
             lblChartTitle.Dock = DockStyle.Top;
             lblChartTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
@@ -301,9 +238,6 @@ namespace FitZoneGym.Forms
             lblChartTitle.Size = new Size(346, 30);
             lblChartTitle.TabIndex = 1;
             lblChartTitle.Text = "Membership Status";
-            // 
-            // cardExpiring
-            // 
             cardExpiring.CornerRadius = 14;
             cardExpiring.BackColor = Color.FromArgb(35, 36, 47);
             cardExpiring.Controls.Add(dgvExpiring);
@@ -316,18 +250,12 @@ namespace FitZoneGym.Forms
             cardExpiring.Padding = new Padding(14);
             cardExpiring.Size = new Size(620, 277);
             cardExpiring.TabIndex = 2;
-            // 
-            // dgvExpiring
-            // 
             dgvExpiring.Dock = DockStyle.Fill;
             dgvExpiring.Location = new Point(14, 44);
             dgvExpiring.Name = "dgvExpiring";
             dgvExpiring.RowHeadersWidth = 62;
             dgvExpiring.Size = new Size(592, 197);
             dgvExpiring.TabIndex = 0;
-            // 
-            // lnkViewAll
-            // 
             lnkViewAll.ForeColor = Color.FromArgb(244, 244, 248);
             lnkViewAll.LinkColor = Color.FromArgb(255, 106, 0);
             lnkViewAll.ActiveLinkColor = Color.FromArgb(255, 136, 56);
@@ -341,9 +269,6 @@ namespace FitZoneGym.Forms
             lnkViewAll.Text = "View all members";
             lnkViewAll.TextAlign = ContentAlignment.MiddleRight;
             lnkViewAll.LinkClicked += lnkViewAll_LinkClicked;
-            // 
-            // lblExpiringTitle
-            // 
             lblExpiringTitle.ForeColor = Color.FromArgb(244, 244, 248);
             lblExpiringTitle.Dock = DockStyle.Top;
             lblExpiringTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
@@ -352,9 +277,6 @@ namespace FitZoneGym.Forms
             lblExpiringTitle.Size = new Size(592, 30);
             lblExpiringTitle.TabIndex = 2;
             lblExpiringTitle.Text = "Upcoming Expirations";
-            // 
-            // cardActivity
-            // 
             cardActivity.CornerRadius = 14;
             cardActivity.BackColor = Color.FromArgb(35, 36, 47);
             mainLayout.SetColumnSpan(cardActivity, 2);
@@ -367,18 +289,12 @@ namespace FitZoneGym.Forms
             cardActivity.Padding = new Padding(14);
             cardActivity.Size = new Size(1006, 225);
             cardActivity.TabIndex = 3;
-            // 
-            // dgvActivity
-            // 
             dgvActivity.Dock = DockStyle.Fill;
             dgvActivity.Location = new Point(14, 44);
             dgvActivity.Name = "dgvActivity";
             dgvActivity.RowHeadersWidth = 62;
             dgvActivity.Size = new Size(978, 167);
             dgvActivity.TabIndex = 0;
-            // 
-            // lblActivityTitle
-            // 
             lblActivityTitle.ForeColor = Color.FromArgb(244, 244, 248);
             lblActivityTitle.Dock = DockStyle.Top;
             lblActivityTitle.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
@@ -387,9 +303,6 @@ namespace FitZoneGym.Forms
             lblActivityTitle.Size = new Size(978, 30);
             lblActivityTitle.TabIndex = 1;
             lblActivityTitle.Text = "Recent Activity";
-            // 
-            // DashboardForm
-            // 
             AutoScaleDimensions = new SizeF(144F, 144F);
             ClientSize = new Size(1280, 760);
             Name = "DashboardForm";

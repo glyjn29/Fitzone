@@ -14,7 +14,16 @@
     <Compile Update="Controls\ThemedControls.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Update="Forms\AttendanceForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\CoachEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\DashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\EnrollForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\LoginForm.cs">
@@ -38,10 +47,25 @@
     <Compile Update="Forms\PlansForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\ProgramEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ProgramsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ProgramWeekEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ProgramWeeksForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\RegistrationForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\ReportsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Forms\ScheduleEditForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Forms\ShellForm.cs">

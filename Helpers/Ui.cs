@@ -1,15 +1,12 @@
 using System.Data;
 using System.Globalization;
-using System.Text;
 using FitZoneGym.Data;
 using FitZoneGym.Services;
 
 namespace FitZoneGym
 {
-
     public static class Ui
     {
-
         public static readonly Color Navy = Color.FromArgb(31, 32, 42);
         public static readonly Color NavyLight = Color.FromArgb(46, 47, 60);
         public static readonly Color Blue = Color.FromArgb(255, 106, 0);
@@ -84,15 +81,6 @@ namespace FitZoneGym
             return c;
         }
 
-        public static DateTimePicker DatePicker(DateTime? value = null, int width = 160)
-        {
-            return new DateTimePicker
-            {
-                Width = width, Font = Base, Format = DateTimePickerFormat.Short,
-                Value = value ?? DateTime.Today, CalendarMonthBackground = InputBg, CalendarForeColor = Text, CalendarTitleBackColor = Accent, CalendarTitleForeColor = Color.White, CalendarTrailingForeColor = Muted, Margin = new Padding(0, 3, 8, 3),
-            };
-        }
-
         public static NumericUpDown Number(decimal min, decimal max, decimal value, int decimals = 0, int width = 120)
         {
             return new NumericUpDown { Minimum = min, Maximum = max, Value = value, DecimalPlaces = decimals, Width = width, Font = Base, ThousandsSeparator = true, BackColor = InputBg, ForeColor = Text, BorderStyle = BorderStyle.FixedSingle, Margin = new Padding(0, 3, 8, 3) };
@@ -106,13 +94,6 @@ namespace FitZoneGym
         public static FlowLayoutPanel Row(params Control[] controls)
         {
             var f = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = false, FlowDirection = FlowDirection.LeftToRight, Margin = new Padding(0), BackColor = Color.Transparent };
-            f.Controls.AddRange(controls);
-            return f;
-        }
-
-        public static FlowLayoutPanel Wrap(params Control[] controls)
-        {
-            var f = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, FlowDirection = FlowDirection.LeftToRight, Dock = DockStyle.Fill, BackColor = Color.Transparent };
             f.Controls.AddRange(controls);
             return f;
         }
@@ -242,11 +223,10 @@ namespace FitZoneGym
         public static bool Run(Action action)
         {
             try { action(); return true; }
-            catch (ValidationException ex) { Audit.Error("Validation", ex.Message); Warn(ex.Message); }
-            catch (PermissionException ex) { Audit.Error("Permission", ex.Message); Warn(ex.Message, "Access denied"); }
+            catch (ValidationException ex) { Warn(ex.Message); }
+            catch (PermissionException ex) { Warn(ex.Message, "Access denied"); }
             catch (Exception ex)
             {
-                Audit.Error("Error", ex.ToString());
                 Error("The operation could not be completed and nothing was saved.\n\n" + ex.Message, "Database / system error");
             }
             return false;
@@ -272,56 +252,6 @@ namespace FitZoneGym
                 if (!required || txt.Text.Trim().Length > 0) return txt.Text.Trim();
                 Warn("This field is required.");
             }
-        }
-
-        public static void ExportCsv(DataGridView g, string defaultName)
-        {
-            if (g.Rows.Count == 0) { Info("There is nothing to export."); return; }
-            using var dlg = new SaveFileDialog { Filter = "CSV file (*.csv)|*.csv", FileName = defaultName + ".csv" };
-            if (dlg.ShowDialog() != DialogResult.OK) return;
-            Run(() =>
-            {
-                var sb = new StringBuilder();
-                var cols = g.Columns.Cast<DataGridViewColumn>().Where(c => c.Visible).ToList();
-                sb.AppendLine(string.Join(",", cols.Select(c => Csv(c.HeaderText))));
-                foreach (DataGridViewRow r in g.Rows)
-                    sb.AppendLine(string.Join(",", cols.Select(c => Csv(Convert.ToString(r.Cells[c.Index].Value, CultureInfo.InvariantCulture)))));
-                File.WriteAllText(dlg.FileName, sb.ToString(), new UTF8Encoding(true));
-                Info("Exported " + g.Rows.Count + " row(s) to\n" + dlg.FileName);
-            });
-        }
-
-        private static string Csv(string v)
-        {
-            v ??= "";
-            return v.Contains(',') || v.Contains('"') || v.Contains('\n') ? "\"" + v.Replace("\"", "\"\"") + "\"" : v;
-        }
-    }
-
-    public class FormPanel : TableLayoutPanel
-    {
-        public FormPanel(int labelWidth = 130)
-        {
-            ColumnCount = 2;
-            ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, labelWidth));
-            ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-            AutoSize = true;
-            Dock = DockStyle.Top;
-            BackColor = Color.Transparent;
-        }
-
-        public void AddRow(string label, Control c, int height = 0)
-        {
-            RowCount++;
-            RowStyles.Add(height > 0 ? new RowStyle(SizeType.Absolute, height) : new RowStyle(SizeType.AutoSize));
-            var l = Ui.Label(label, 9.5f, false, Ui.Text);
-            l.Anchor = AnchorStyles.Left | AnchorStyles.Top;
-            l.Margin = new Padding(0, 8, 6, 4);
-            Controls.Add(l, 0, RowCount - 1);
-            c.Anchor = AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top;
-            if (c is Control && height > 0) c.Height = height - 6;
-            c.Margin = new Padding(0, 4, 0, 4);
-            Controls.Add(c, 1, RowCount - 1);
         }
     }
 }

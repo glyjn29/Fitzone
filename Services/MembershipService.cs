@@ -12,10 +12,9 @@ namespace FitZoneGym.Services
 
     public static class MembershipService
     {
-
         public static Membership Latest(DbSession s, string memberId)
         {
-            var r = s.Row("SELECT * FROM Memberships WHERE MemberID = @p0 AND Status <> 'Cancelled' ORDER BY ExpirationDate DESC, MembershipID DESC LIMIT 1", memberId);
+            var r = s.Row("SELECT TOP 1 * FROM Memberships WHERE MemberID = @p0 AND Status <> 'Cancelled' ORDER BY ExpirationDate DESC, MembershipID DESC", memberId);
             return r == null ? null : FromRow(r);
         }
 
@@ -69,14 +68,12 @@ namespace FitZoneGym.Services
 
             decimal discount = BillingService.DiscountAmount(plan.Fee, discountPercent);
             int invId = BillingService.CreateInvoice(s, memberId, (int)msId, "Registration", startDate.Date, exp,
-                plan.PlanName + " membership (" + startDate.ToString("MMM d, yyyy") + " - " + exp.ToString("MMM d, yyyy") + ")",
                 plan.Fee, discount, 0m);
 
             if (initialPayment > 0m)
                 PaymentService.ApplyPayment(s, new Payment { InvoiceId = invId, Amount = initialPayment, Method = method, ReferenceNumber = reference });
 
             string no = Db.S(s.Scalar("SELECT InvoiceNo FROM Invoices WHERE InvoiceID = @p0", invId));
-            Audit.Log(s, "Membership registered", memberId + " " + plan.PlanName + " until " + exp.ToString("yyyy-MM-dd") + " (" + no + ")");
             s.Commit();
             return no;
         }
@@ -87,6 +84,7 @@ namespace FitZoneGym.Services
             var cur = Latest(s, memberId);
             if (cur == null) throw new ValidationException("This member has no membership to renew. Use New Registration.");
             var plan = RequireActivePlan(s, planId);
+            cur.ExpirationDate = cur.ExpirationDate.AddDays(MembershipPause.PausedDays(s, cur));
 
             int grace = Settings.GetInt("GracePeriodDays", 3);
             bool continuous = renewalDate.Date <= cur.ExpirationDate.Date.AddDays(grace);
@@ -114,7 +112,11 @@ namespace FitZoneGym.Services
             var plan = RequireActivePlan(s, planId);
             var cur = Latest(s, memberId);
             if (cur == null) throw new ValidationException("This member has no membership to renew. Use New Registration.");
-            if (cur.StoredStatus == "Frozen") throw new ValidationException("This membership is frozen. Reactivate it before renewing.");
+            if (cur.StoredStatus == "Frozen")
+            {
+                MembershipPause.Resume(s, cur);
+                cur = Latest(s, memberId);
+            }
 
             int grace = Settings.GetInt("GracePeriodDays", 3);
             bool continuous = renewalDate.Date <= cur.ExpirationDate.Date.AddDays(grace);
@@ -126,7 +128,6 @@ namespace FitZoneGym.Services
 
             decimal discount = BillingService.DiscountAmount(plan.Fee, discountPercent);
             int invId = BillingService.CreateInvoice(s, memberId, cur.MembershipId, "Renewal", start, newExp,
-                plan.PlanName + " renewal (" + start.ToString("MMM d, yyyy") + " - " + newExp.ToString("MMM d, yyyy") + ")",
                 plan.Fee, discount, 0m);
 
             s.Exec(@"INSERT INTO Renewals(MembershipID, TransactionDate, PlanID, PreviousExpiration, NewExpiration, InvoiceID, ProcessedBy)
@@ -137,165 +138,15 @@ namespace FitZoneGym.Services
                 PaymentService.ApplyPayment(s, new Payment { InvoiceId = invId, Amount = initialPayment, Method = method, ReferenceNumber = reference });
 
             string no = Db.S(s.Scalar("SELECT InvoiceNo FROM Invoices WHERE InvoiceID = @p0", invId));
-            Audit.Log(s, "Membership renewed", memberId + " " + plan.PlanName + " until " + newExp.ToString("yyyy-MM-dd") + " (" + no + ")");
             s.Commit();
             return no;
         }
 
         public static DataTable RenewalHistory(string memberId) => DbSession.Q(@"
 SELECT r.TransactionDate, p.PlanName, r.PreviousExpiration, r.NewExpiration,
-       i.TotalDue AS Charged, IFNULL((SELECT SUM(Amount) FROM Payments WHERE InvoiceID = i.InvoiceID),0) AS Paid, i.Status
+       i.TotalDue AS Charged, ISNULL((SELECT SUM(Amount) FROM Payments WHERE InvoiceID = i.InvoiceID),0) AS Paid, i.Status
 FROM Renewals r JOIN Memberships ms ON ms.MembershipID = r.MembershipID
 JOIN MembershipPlans p ON p.PlanID = r.PlanID LEFT JOIN Invoices i ON i.InvoiceID = r.InvoiceID
 WHERE ms.MemberID = @p0 ORDER BY r.RenewalID DESC", memberId);
-
-        public static int RequestFreeze(int membershipId, DateTime start, DateTime end, string reason)
-        {
-            Session.Require(Perm.SubmitFreeze);
-            if (string.IsNullOrWhiteSpace(reason)) throw new ValidationException("A reason for the freeze is required.");
-            if (end.Date < start.Date) throw new ValidationException("End date cannot be earlier than the start date.");
-            if (start.Date < DateTime.Today) throw new ValidationException("A freeze cannot start in the past.");
-
-            int days = (end.Date - start.Date).Days + 1;
-            int min = Settings.GetInt("MinFreezeDays", 1), max = Settings.GetInt("MaxFreezeDays", 30);
-            if (days < min) throw new ValidationException("A freeze must be at least " + min + " day(s).");
-            if (days > max) throw new ValidationException("A freeze cannot exceed " + max + " days (requested " + days + ").");
-
-            using var s = new DbSession(true);
-            var r = s.Row("SELECT * FROM Memberships WHERE MembershipID = @p0", membershipId);
-            if (r == null) throw new ValidationException("Membership not found.");
-            var ms = FromRow(r);
-            if (ms.State != MembershipState.Active)
-                throw new ValidationException("Only an active membership can be frozen (current status: " + ms.State + ").");
-            if (start.Date > ms.ExpirationDate.Date) throw new ValidationException("The freeze must start before the membership expires.");
-
-            if (s.Scalar(@"SELECT 1 FROM FreezeRequests WHERE MembershipID = @p0 AND Status IN ('Pending','Approved')
-                           AND StartDate <= @p2 AND EndDate >= @p1", membershipId, start.Date, end.Date) != null)
-                throw new ValidationException("This freeze overlaps an existing pending or approved freeze for the membership.");
-
-            long id = s.Insert(@"INSERT INTO FreezeRequests(MembershipID, RequestDate, Reason, StartDate, EndDate, Status, RequestedBy)
-                                 VALUES (@p0,@p1,@p2,@p3,@p4,'Pending',@p5)",
-                membershipId, DateTime.Today, reason.Trim(), start.Date, end.Date, Session.UserId == 0 ? (object)null : Session.UserId);
-            Audit.Log(s, "Freeze requested", "Membership " + membershipId + " " + start.ToString("yyyy-MM-dd") + " to " + end.ToString("yyyy-MM-dd"));
-            s.Commit();
-            return (int)id;
-        }
-
-        public static void ApproveFreeze(int freezeId, string notes)
-        {
-            Session.Require(Perm.ApproveFreeze);
-            using var s = new DbSession(true);
-            var f = s.Row("SELECT * FROM FreezeRequests WHERE FreezeID = @p0", freezeId);
-            if (f == null) throw new ValidationException("Freeze request not found.");
-            if (Db.S(f["Status"]) != "Pending") throw new ValidationException("Only pending requests can be approved.");
-
-            int msId = Db.I(f["MembershipID"]);
-            var ms = FromRow(s.Row("SELECT * FROM Memberships WHERE MembershipID = @p0", msId));
-            if (ms.State != MembershipState.Active)
-                throw new ValidationException("The membership is no longer active (status: " + ms.State + "), so the freeze cannot be approved.");
-
-            int days = (Db.ToDate(f["EndDate"]) - Db.ToDate(f["StartDate"])).Days + 1;
-            int ext = Settings.GetBool("FullFreezeExtension", true) ? days : 0;
-
-            s.Exec("UPDATE FreezeRequests SET Status='Approved', ExtensionDays=@p1, ApprovedBy=@p2, DecisionDate=@p3, Notes=@p4 WHERE FreezeID=@p0",
-                freezeId, ext, Session.UserId, DateTime.Today, string.IsNullOrWhiteSpace(notes) ? null : notes.Trim());
-            s.Exec("UPDATE Memberships SET Status='Frozen', ExpirationDate=@p1 WHERE MembershipID=@p0", msId, ms.ExpirationDate.AddDays(ext));
-            Audit.Log(s, "Freeze approved", "FreezeID " + freezeId + ", +" + ext + " day(s) extension");
-            s.Commit();
-        }
-
-        public static void RejectFreeze(int freezeId, string notes)
-        {
-            Session.Require(Perm.ApproveFreeze);
-            if (string.IsNullOrWhiteSpace(notes)) throw new ValidationException("Enter a reason for rejecting the request.");
-            using var s = new DbSession(true);
-            var f = s.Row("SELECT Status FROM FreezeRequests WHERE FreezeID = @p0", freezeId);
-            if (f == null) throw new ValidationException("Freeze request not found.");
-            if (Db.S(f["Status"]) != "Pending") throw new ValidationException("Only pending requests can be rejected.");
-            s.Exec("UPDATE FreezeRequests SET Status='Rejected', ApprovedBy=@p1, DecisionDate=@p2, Notes=@p3 WHERE FreezeID=@p0",
-                freezeId, Session.UserId, DateTime.Today, notes.Trim());
-            Audit.Log(s, "Freeze rejected", "FreezeID " + freezeId);
-            s.Commit();
-        }
-
-        public static DataTable FreezeList(string status)
-        {
-            if (!(Session.Current.Can(Perm.ApproveFreeze) || Session.Current.Can(Perm.SubmitFreeze)))
-                throw new PermissionException("You do not have permission to view freeze requests.");
-            return DbSession.Q(@"
-SELECT f.FreezeID, m.MemberID, m.FullName, f.RequestDate, f.StartDate, f.EndDate, f.Reason, f.Status
-FROM FreezeRequests f JOIN Memberships ms ON ms.MembershipID = f.MembershipID JOIN Members m ON m.MemberID = ms.MemberID
-WHERE f.Status = @p0 ORDER BY f.FreezeID DESC", status);
-        }
-
-        public class ReactivationInfo
-        {
-            public Membership Membership;
-            public int FreezeId;
-            public DateTime FreezeStart, FreezeEnd;
-            public int ExtensionDays;
-            public decimal SuggestedFee;
-        }
-
-        public static ReactivationInfo FindReactivatable(string memberId)
-        {
-            using var s = new DbSession();
-            var ms = Latest(s, memberId);
-            if (ms == null) throw new ValidationException("This member has no membership.");
-            if (ms.StoredStatus != "Frozen") throw new ValidationException("Only frozen memberships can be reactivated (status: " + ms.State + ").");
-            var f = s.Row("SELECT * FROM FreezeRequests WHERE MembershipID = @p0 AND Status = 'Approved' ORDER BY FreezeID DESC LIMIT 1", ms.MembershipId);
-            if (f == null) throw new ValidationException("No approved freeze was found for this membership.");
-            return new ReactivationInfo
-            {
-                Membership = ms,
-                FreezeId = Db.I(f["FreezeID"]),
-                FreezeStart = Db.ToDate(f["StartDate"]),
-                FreezeEnd = Db.ToDate(f["EndDate"]),
-                ExtensionDays = Db.I(f["ExtensionDays"]),
-                SuggestedFee = Settings.GetDecimal("ReactivationFee", 0m),
-            };
-        }
-
-        public static DateTime NewExpirationOnReactivation(ReactivationInfo info, DateTime reactivationDate)
-        {
-            int used = Math.Max(0, Math.Min(info.ExtensionDays, (reactivationDate.Date - info.FreezeStart.Date).Days));
-            return info.Membership.ExpirationDate.AddDays(-(info.ExtensionDays - used));
-        }
-
-        public static void Reactivate(string memberId, DateTime reactivationDate, decimal fee, string notes)
-        {
-            Session.Require(Perm.Reactivate);
-            if (fee < 0m) throw new ValidationException("Reactivation fee cannot be negative.");
-            if (reactivationDate.Date > DateTime.Today) throw new ValidationException("Reactivation date cannot be in the future.");
-
-            using var s = new DbSession(true);
-            RequireActiveMember(s, memberId);
-            var ms = Latest(s, memberId);
-            if (ms == null || ms.StoredStatus != "Frozen") throw new ValidationException("Only frozen memberships can be reactivated.");
-            var f = s.Row("SELECT * FROM FreezeRequests WHERE MembershipID = @p0 AND Status = 'Approved' ORDER BY FreezeID DESC LIMIT 1", ms.MembershipId);
-            if (f == null) throw new ValidationException("No approved freeze was found for this membership.");
-
-            var info = new ReactivationInfo
-            {
-                Membership = ms, FreezeId = Db.I(f["FreezeID"]), FreezeStart = Db.ToDate(f["StartDate"]),
-                FreezeEnd = Db.ToDate(f["EndDate"]), ExtensionDays = Db.I(f["ExtensionDays"]),
-            };
-            DateTime newExp = NewExpirationOnReactivation(info, reactivationDate);
-
-            s.Exec("UPDATE Memberships SET Status='Active', ExpirationDate=@p1 WHERE MembershipID=@p0", ms.MembershipId, newExp);
-            s.Exec("UPDATE FreezeRequests SET Status='Completed' WHERE FreezeID=@p0", info.FreezeId);
-
-            object invoiceId = null;
-            if (fee > 0m)
-                invoiceId = BillingService.CreateInvoice(s, memberId, ms.MembershipId, "Reactivation", reactivationDate.Date, null,
-                    "Membership reactivation fee", fee, 0m, 0m);
-
-            s.Exec(@"INSERT INTO Reactivations(MembershipID, FreezeID, ReactivationDate, Fee, NewExpiration, ProcessedBy, InvoiceID, Notes)
-                     VALUES (@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7)",
-                ms.MembershipId, info.FreezeId, reactivationDate.Date, fee, newExp, Session.UserId == 0 ? (object)null : Session.UserId,
-                invoiceId, string.IsNullOrWhiteSpace(notes) ? null : notes.Trim());
-            Audit.Log(s, "Membership reactivated", memberId + " new expiration " + newExp.ToString("yyyy-MM-dd"));
-            s.Commit();
-        }
     }
 }

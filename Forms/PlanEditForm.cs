@@ -2,7 +2,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class PlanEditForm : Form
     {
         private readonly MembershipPlan _plan;

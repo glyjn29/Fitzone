@@ -1,13 +1,8 @@
-
-using System;
-using System.Data;
-using System.Windows.Forms;
 using FitZoneGym.Data;
 using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class MembersForm : ShellForm
     {
         protected override string NavKey => "members";
@@ -195,19 +190,6 @@ namespace FitZoneGym.Forms
 
             if (Ui.Run(() => MemberService.SetAccountStatus(id, activate)))
                 Reload();
-        }
-
-        private void btnExport_Click(object sender, EventArgs e)
-        {
-            Ui.ExportCsv(dgvMembers, "members");
-        }
-
-        private void dgvMembers_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-        }
-
-        private void titleLabel_Click(object sender, EventArgs e)
-        {
         }
     }
 }

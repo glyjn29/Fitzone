@@ -1,0 +1,61 @@
+using FitZoneGym.Data;
+using FitZoneGym.Services;
+
+namespace FitZoneGym.Forms
+{
+    public partial class AttendanceForm : Form
+    {
+        private readonly int _enrollmentId;
+
+        public AttendanceForm() : this(0, "", "", false) { }
+
+        public AttendanceForm(int enrollmentId, string memberName, string programName, bool canEdit)
+        {
+            InitializeComponent();
+            _enrollmentId = enrollmentId;
+            if (Ui.IsDesignTime) return;
+
+            lblInfo.Text = memberName + "  -  " + programName;
+            dtpDate.Value = DateTime.Today;
+            dtpDate.MaxDate = DateTime.Today;
+            cboStatus.SelectedIndex = 0;
+            lblDate.Visible = canEdit;
+            dtpDate.Visible = canEdit;
+            lblStatus.Visible = canEdit;
+            cboStatus.Visible = canEdit;
+            lblNotes.Visible = canEdit;
+            txtNotes.Visible = canEdit;
+            btnRecord.Enabled = canEdit;
+            btnRemove.Enabled = canEdit;
+            LoadData();
+        }
+
+        private void LoadData()
+        {
+            Ui.Run(() =>
+            {
+                var t = EnrollmentService.Attendance(_enrollmentId);
+                int present = t.Select("Status = 'Present'").Length;
+                lblSummary.Text = "Present: " + present + "     Absent: " + (t.Rows.Count - present);
+                Ui.Bind(dgvAttendance, t, new[] { "AttendanceID" }, null, new[] { "SessionDate" });
+                dgvAttendance.Columns["SessionDate"].HeaderText = "Session date";
+                dgvAttendance.Columns["Notes"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            });
+        }
+
+        private void btnRecord_Click(object sender, EventArgs e)
+        {
+            if (!Ui.Run(() => EnrollmentService.Mark(_enrollmentId, dtpDate.Value.Date, Convert.ToString(cboStatus.SelectedItem), txtNotes.Text))) return;
+            txtNotes.Clear();
+            LoadData();
+        }
+
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            if (dgvAttendance.CurrentRow == null) { Ui.Info("Select a session first."); return; }
+            int id = Db.I(dgvAttendance.CurrentRow.Cells["AttendanceID"].Value);
+            if (!Ui.Confirm("Remove this attendance record?")) return;
+            if (Ui.Run(() => EnrollmentService.RemoveAttendance(id))) LoadData();
+        }
+    }
+}

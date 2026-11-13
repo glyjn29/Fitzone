@@ -22,6 +22,7 @@ namespace FitZoneGym.Forms
             new NavItem { Key = "members", Glyph = "\uE716", Text = "Members", Visible = () => Session.Current.Can(Perm.ViewMembers), Create = () => new MembersForm() },
             new NavItem { Key = "plans", Glyph = "\uE8EC", Text = "Membership Plans", Visible = () => Session.Current.Can(Perm.ManagePlans) || Session.Current.Can(Perm.ViewMembers), Create = () => new PlansForm() },
             new NavItem { Key = "reg", Glyph = "\uE8FA", Text = "Registration & Renewal", Visible = () => Session.Current.Can(Perm.RegisterMembers), Create = () => new RegistrationForm() },
+            new NavItem { Key = "programs", Glyph = "\uE7C1", Text = "Programs", Visible = () => Session.Current.Can(Perm.ManagePrograms) || Session.Current.Can(Perm.EnrollPrograms), Create = () => new ProgramsForm() },
             new NavItem { Key = "pay", Glyph = "\uE7BF", Text = "Payments", Visible = () => Session.Current.Can(Perm.RecordPayments), Create = () => new PaymentsForm() },
             new NavItem { Key = "walkin", Glyph = "\uE77B", Text = "Walk-In Clients", Visible = () => Session.Current.Can(Perm.ManageWalkIns), Create = () => new WalkInForm() },
             new NavItem { Key = "reports", Glyph = "\uE9D9", Text = "Reports Generation", Visible = () => Session.Current.Can(Perm.ViewReports), Create = () => new ReportsForm() },

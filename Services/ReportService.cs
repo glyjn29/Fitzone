@@ -11,12 +11,6 @@ namespace FitZoneGym.Services
 
     public static class ReportService
     {
-        public static readonly string[] Types =
-        {
-            "Revenue Report", "Payment Report", "Membership Report", "Renewal Report",
-            "Freeze Report", "Unpaid Balances", "Reactivation Report", "Prorated Billing Report", "Walk-In Report",
-        };
-
         public static ReportResult Generate(string type, DateTime from, DateTime to)
         {
             Session.Require(Perm.ViewReports);
@@ -33,7 +27,7 @@ FROM Payments p JOIN Invoices i ON i.InvoiceID = p.InvoiceID
 WHERE p.PaymentDate BETWEEN @p0 AND @p1 AND i.Status <> 'Voided'
 GROUP BY p.PaymentDate ORDER BY p.PaymentDate", f, t);
                     summary = "Revenue received: " + Money(Sum(d, "Amount")) + "  |  Payments: " + SumInt(d, "Payments") +
-                              "  |  Invoiced in period: " + Money(Db.ToDec(DbSession.V("SELECT IFNULL(SUM(TotalDue),0) FROM Invoices WHERE Status <> 'Voided' AND InvoiceDate BETWEEN @p0 AND @p1", f, t)));
+                              "  |  Invoiced in period: " + Money(Db.ToDec(DbSession.V("SELECT ISNULL(SUM(TotalDue),0) FROM Invoices WHERE Status <> 'Voided' AND InvoiceDate BETWEEN @p0 AND @p1", f, t)));
                     break;
 
                 case "Payment Report":
@@ -60,55 +54,18 @@ WHERE ms.StartDate <= @p1 AND ms.ExpirationDate >= @p0 ORDER BY m.MemberID", f, 
                     d = DbSession.Q(@"
 SELECT r.TransactionDate AS [Date], m.FullName AS Member, p.PlanName AS [Plan], r.PreviousExpiration AS [Previous Expiry],
        r.NewExpiration AS [New Expiry], i.TotalDue AS Charged,
-       IFNULL((SELECT SUM(Amount) FROM Payments WHERE InvoiceID = i.InvoiceID),0) AS Paid, i.Status
+       ISNULL((SELECT SUM(Amount) FROM Payments WHERE InvoiceID = i.InvoiceID),0) AS Paid, i.Status
 FROM Renewals r JOIN Memberships ms ON ms.MembershipID = r.MembershipID JOIN Members m ON m.MemberID = ms.MemberID
 JOIN MembershipPlans p ON p.PlanID = r.PlanID LEFT JOIN Invoices i ON i.InvoiceID = r.InvoiceID
 WHERE r.TransactionDate BETWEEN @p0 AND @p1 ORDER BY r.TransactionDate", f, t);
                     summary = "Renewals: " + d.Rows.Count + "  |  Charged: " + Money(Sum(d, "Charged")) + "  |  Paid: " + Money(Sum(d, "Paid"));
                     break;
 
-                case "Freeze Report":
-                    d = DbSession.Q(@"
-SELECT fr.RequestDate AS [Requested], m.FullName AS Member, fr.StartDate AS [From], fr.EndDate AS [To], fr.Reason, fr.Status,
-       fr.ExtensionDays AS [Extension Days]
-FROM FreezeRequests fr JOIN Memberships ms ON ms.MembershipID = fr.MembershipID JOIN Members m ON m.MemberID = ms.MemberID
-WHERE fr.RequestDate BETWEEN @p0 AND @p1 ORDER BY fr.FreezeID", f, t);
-                    summary = "Requests: " + d.Rows.Count + "  |  Approved: " + Count(d, "Status", "Approved", "Completed") + "  |  Rejected: " + Count(d, "Status", "Rejected") + "  |  Pending: " + Count(d, "Status", "Pending");
-                    break;
-
-                case "Unpaid Balances":
-                    d = DbSession.Q(@"
-SELECT i.InvoiceNo AS Invoice, i.InvoiceDate AS [Date], m.MemberID AS [Member ID], m.FullName AS Member, i.TotalDue AS [Total Due],
-       IFNULL((SELECT SUM(Amount) FROM Payments WHERE InvoiceID = i.InvoiceID),0) AS Paid, i.Status
-FROM Invoices i JOIN Members m ON m.MemberID = i.MemberID
-WHERE i.Status IN ('Unpaid','Partially Paid') AND i.InvoiceDate BETWEEN @p0 AND @p1 ORDER BY i.InvoiceDate", f, t);
-                    d.Columns.Add("Balance", typeof(decimal));
-                    foreach (DataRow r in d.Rows) r["Balance"] = Db.ToDec(r["Total Due"]) - Db.ToDec(r["Paid"]);
-                    summary = "Open invoices: " + d.Rows.Count + "  |  Outstanding balance: " + Money(Sum(d, "Balance"));
-                    break;
-
-                case "Reactivation Report":
-                    d = DbSession.Q(@"
-SELECT ra.ReactivationDate AS [Date], m.FullName AS Member, ra.NewExpiration AS [New Expiry], ra.Fee, ra.Notes
-FROM Reactivations ra JOIN Memberships ms ON ms.MembershipID = ra.MembershipID JOIN Members m ON m.MemberID = ms.MemberID
-WHERE ra.ReactivationDate BETWEEN @p0 AND @p1 ORDER BY ra.ReactivationID", f, t);
-                    summary = "Reactivations: " + d.Rows.Count + "  |  Fees charged: " + Money(Sum(d, "Fee"));
-                    break;
-
-                case "Prorated Billing Report":
-                    d = DbSession.Q(@"
-SELECT i.InvoiceDate AS [Date], i.InvoiceNo AS Invoice, m.FullName AS Member, i.BillingStart AS [From], i.BillingEnd AS [To],
-       i.BaseCharge AS Prorated, i.Discount, i.AdditionalFees AS Fees, i.TotalDue AS Total, i.Status
-FROM Invoices i JOIN Members m ON m.MemberID = i.MemberID
-WHERE i.Kind = 'Prorated' AND i.InvoiceDate BETWEEN @p0 AND @p1 ORDER BY i.InvoiceID", f, t);
-                    summary = "Prorated invoices: " + d.Rows.Count + "  |  Total billed: " + Money(Sum(d, "Total"));
-                    break;
-
                 case "Walk-In Report":
                     d = DbSession.Q(@"
-SELECT SUBSTR(TimeIn,1,10) AS [Date], ClientName AS Client, SUBSTR(TimeIn,12,5) AS [Time In], SUBSTR(TimeOut,12,5) AS [Time Out],
+SELECT SUBSTRING(TimeIn,1,10) AS [Date], ClientName AS Client, SUBSTRING(TimeIn,12,5) AS [Time In], SUBSTRING(TimeOut,12,5) AS [Time Out],
        HoursCharged AS Hours, RatePerHour AS Rate, Amount, PaymentMethod AS Method
-FROM WalkInVisits WHERE Status = 'Completed' AND SUBSTR(TimeIn,1,10) BETWEEN @p0 AND @p1 ORDER BY VisitID", f, t);
+FROM WalkInVisits WHERE Status = 'Completed' AND SUBSTRING(TimeIn,1,10) BETWEEN @p0 AND @p1 ORDER BY VisitID", f, t);
                     summary = "Walk-in visits: " + d.Rows.Count + "  |  Hours billed: " + SumInt(d, "Hours") + "  |  Total collected: " + Money(Sum(d, "Amount"));
                     break;
 
@@ -132,13 +89,6 @@ FROM WalkInVisits WHERE Status = 'Completed' AND SUBSTR(TimeIn,1,10) BETWEEN @p0
             int total = 0;
             foreach (DataRow r in d.Rows) total += Db.I(r[col]);
             return total;
-        }
-
-        private static int Count(DataTable d, string col, params string[] values)
-        {
-            int n = 0;
-            foreach (DataRow r in d.Rows) if (values.Contains(Db.S(r[col]))) n++;
-            return n;
         }
     }
 }

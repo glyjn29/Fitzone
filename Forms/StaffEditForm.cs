@@ -2,7 +2,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class StaffEditForm : Form
     {
         private readonly int _userId;

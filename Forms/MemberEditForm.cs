@@ -4,7 +4,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class MemberEditForm : Form
     {
         private readonly string _memberId;
@@ -12,6 +11,8 @@ namespace FitZoneGym.Forms
         private DataTable _plans;
         private string _storedPhoto;
         private string _newPhoto;
+        private bool _hasMembership;
+        private bool _wasPaused;
 
         public MemberEditForm() : this(null) { }
 
@@ -38,8 +39,8 @@ namespace FitZoneGym.Forms
             }
             else
             {
-                lblPlan.Visible = false;
-                cboPlan.Visible = false;
+                cboPlan.Items.Clear();
+                cboPlan.Items.AddRange(new object[] { "Active", "Inactive" });
                 lblStart.Visible = false;
                 dtpStart.Visible = false;
                 LoadMember();
@@ -58,6 +59,20 @@ namespace FitZoneGym.Forms
             txtAddress.Text = m.Address;
             txtNotes.Text = m.Notes;
             cboStatus.SelectedItem = m.AccountStatus;
+            var ms = MembershipService.Latest(_memberId);
+            if (ms == null)
+            {
+                cboPlan.Items.Clear();
+                cboPlan.Items.Add("(no membership)");
+                cboPlan.SelectedIndex = 0;
+                cboPlan.Enabled = false;
+            }
+            else
+            {
+                _hasMembership = true;
+                _wasPaused = ms.StoredStatus == "Frozen";
+                cboPlan.SelectedItem = _wasPaused ? "Inactive" : "Active";
+            }
             _storedPhoto = string.IsNullOrEmpty(m.PhotoPath) ? null : m.PhotoPath;
             ShowPhoto(MemberService.PhotoFullPath(_storedPhoto));
         }
@@ -139,16 +154,15 @@ namespace FitZoneGym.Forms
                 }
                 else
                 {
+                    string note = "";
+                    bool wantPaused = Convert.ToString(cboPlan.SelectedItem) == "Inactive";
+                    if (_hasMembership && wantPaused != _wasPaused)
+                        note = "\n" + MembershipPause.SetPaused(_memberId, wantPaused);
                     MemberService.Update(m);
-                    Ui.Info("Member updated.");
+                    Ui.Info("Member updated." + note);
                 }
             });
             if (saved) { DialogResult = DialogResult.OK; Close(); }
-        }
-
-        private void MemberEditForm_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

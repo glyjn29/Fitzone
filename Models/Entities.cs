@@ -1,8 +1,5 @@
-using FitZoneGym.Data;
-
 namespace FitZoneGym
 {
-
     public enum MembershipState { Pending, Active, Frozen, Expired, Inactive }
 
     public class Member
@@ -29,7 +26,6 @@ namespace FitZoneGym
         public string Description { get; set; }
         public bool IsActive { get; set; } = true;
 
-        public decimal MonthlyEquivalent => Math.Round(Fee / DurationMonths, 2, MidpointRounding.AwayFromZero);
         public override string ToString() => PlanName;
     }
 
@@ -55,17 +51,6 @@ namespace FitZoneGym
 
         public static DateTime CalcExpiration(DateTime start, int durationMonths) =>
             start.Date.AddMonths(durationMonths).AddDays(-1);
-    }
-
-    public class FreezeRequest
-    {
-        public int FreezeId { get; set; }
-        public int MembershipId { get; set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
-        public string Reason { get; set; }
-
-        public int Days => (EndDate.Date - StartDate.Date).Days + 1;
     }
 
     public class Invoice

@@ -1,11 +1,9 @@
 using System.Data;
-using FitZoneGym.Controls;
 using FitZoneGym.Data;
 using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class DashboardForm : ShellForm
     {
         protected override string NavKey { get { return "dash"; } }
@@ -15,7 +13,6 @@ namespace FitZoneGym.Forms
             InitializeComponent();
             Ui.StyleGrid(dgvExpiring);
             Ui.StyleGrid(dgvActivity);
-
         }
 
         protected override void OnLoad(EventArgs e)
@@ -67,22 +64,12 @@ namespace FitZoneGym.Forms
             dgvExpiring.DataSource = view;
             lnkViewAll.Visible = Session.Current.Can(Perm.ViewMembers);
 
-            Ui.Bind(dgvActivity, StaffService.RecentActivity(8));
+            cardActivity.Visible = false;
         }
 
         private void lnkViewAll_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
             Nav.Go(this, "members");
-        }
-
-        private void titleLabel_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void donutChart_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

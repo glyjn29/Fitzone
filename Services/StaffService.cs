@@ -37,7 +37,6 @@ namespace FitZoneGym.Services
             string salt = Security.NewSalt();
             s.Exec("INSERT INTO Users(Username, FullName, PasswordHash, Salt, Role, IsActive) VALUES (@p0,@p1,@p2,@p3,@p4,@p5)",
                 username.Trim(), fullName.Trim(), Security.Hash(password, salt), salt, role, active);
-            Audit.Log(s, "Staff account created", username.Trim() + " (" + role + ")");
             s.Commit();
         }
 
@@ -65,39 +64,7 @@ namespace FitZoneGym.Services
                 string salt = Security.NewSalt();
                 s.Exec("UPDATE Users SET PasswordHash=@p1, Salt=@p2 WHERE UserID=@p0", userId, Security.Hash(newPassword, salt), salt);
             }
-            Audit.Log(s, "Staff account updated", Db.S(u["Username"]));
             s.Commit();
         }
-
-        public static HashSet<string> GetPermissions(string role)
-        {
-            var set = new HashSet<string>();
-            foreach (DataRow r in DbSession.Q("SELECT PermissionName FROM RolesPermissions WHERE RoleName = @p0", role).Rows)
-                set.Add(Db.S(r[0]));
-            return set;
-        }
-
-        public static void SavePermissions(string role, IEnumerable<string> permissions)
-        {
-            Session.Require(Perm.ManageStaff);
-            if (role == "Administrator") throw new ValidationException("Administrator permissions cannot be changed.");
-            var allowed = Perm.Grantable.Select(g => g.Key).ToHashSet();
-            using var s = new DbSession(true);
-            s.Exec("DELETE FROM RolesPermissions WHERE RoleName = @p0", role);
-            foreach (string p in permissions.Where(allowed.Contains))
-                s.Exec("INSERT INTO RolesPermissions(RoleName, PermissionName) VALUES (@p0,@p1)", role, p);
-            Audit.Log(s, "Permissions updated", role);
-            s.Commit();
-        }
-
-        public static DataTable ActivityLog(int limit = 300)
-        {
-            Session.Require(Perm.ManageStaff);
-            return DbSession.Q(@"SELECT a.Timestamp, IFNULL(u.Username,'system') AS [User], a.Action, a.Details
-                                 FROM AuditLogs a LEFT JOIN Users u ON u.UserID = a.UserID ORDER BY a.LogID DESC LIMIT @p0", limit);
-        }
-
-        public static DataTable RecentActivity(int limit = 6) =>
-            DbSession.Q(@"SELECT a.Timestamp, a.Action, a.Details FROM AuditLogs a WHERE a.Action NOT IN ('Login','Logout') ORDER BY a.LogID DESC LIMIT @p0", limit);
     }
 }

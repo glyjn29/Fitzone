@@ -15,7 +15,6 @@ namespace FitZoneGym.Forms
 
         #region Windows Form Designer generated code
 
-        /// <summary>Designer generated: do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
@@ -52,25 +51,12 @@ namespace FitZoneGym.Forms
             tabLog.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLog).BeginInit();
             SuspendLayout();
-            // 
-            // contentPanel
-            // 
             contentPanel.Controls.Add(tabs);
             contentPanel.ForeColor = Color.White;
             contentPanel.Size = new Size(1030, 636);
-            // 
-            // headerPanel
-            // 
             headerPanel.Size = new Size(1030, 56);
-            headerPanel.Paint += headerPanel_Paint;
-            // 
-            // titleLabel
-            // 
             titleLabel.Size = new Size(844, 48);
             titleLabel.Text = "Users & Staff";
-            // 
-            // tabs
-            // 
             tabs.Controls.Add(tabAccounts);
             tabs.Dock = DockStyle.Fill;
             tabs.DrawMode = TabDrawMode.OwnerDrawFixed;
@@ -83,9 +69,6 @@ namespace FitZoneGym.Forms
             tabs.Size = new Size(998, 604);
             tabs.SizeMode = TabSizeMode.Fixed;
             tabs.TabIndex = 0;
-            // 
-            // tabAccounts
-            // 
             tabAccounts.BackColor = Color.FromArgb(24, 25, 33);
             tabAccounts.BackgroundImageLayout = ImageLayout.None;
             tabAccounts.Controls.Add(dgvStaff);
@@ -97,10 +80,6 @@ namespace FitZoneGym.Forms
             tabAccounts.Size = new Size(990, 558);
             tabAccounts.TabIndex = 0;
             tabAccounts.Text = "Staff Accounts";
-            tabAccounts.Click += tabAccounts_Click;
-            // 
-            // dgvStaff
-            // 
             dgvStaff.AllowUserToAddRows = false;
             dgvStaff.AllowUserToDeleteRows = false;
             dgvStaff.AllowUserToResizeRows = false;
@@ -146,11 +125,7 @@ namespace FitZoneGym.Forms
             dgvStaff.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvStaff.Size = new Size(970, 490);
             dgvStaff.TabIndex = 0;
-            dgvStaff.CellContentClick += dgvStaff_CellContentClick;
             dgvStaff.CellDoubleClick += dgvStaff_CellDoubleClick;
-            // 
-            // pnlStaffBottom
-            // 
             pnlStaffBottom.BackColor = Color.FromArgb(35, 36, 47);
             pnlStaffBottom.Controls.Add(btnEdit);
             pnlStaffBottom.Dock = DockStyle.Bottom;
@@ -158,9 +133,6 @@ namespace FitZoneGym.Forms
             pnlStaffBottom.Name = "pnlStaffBottom";
             pnlStaffBottom.Size = new Size(970, 48);
             pnlStaffBottom.TabIndex = 1;
-            // 
-            // btnEdit
-            // 
             btnEdit.BackColor = Color.FromArgb(255, 106, 0);
             btnEdit.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
             btnEdit.FlatAppearance.BorderSize = 0;
@@ -178,9 +150,6 @@ namespace FitZoneGym.Forms
             btnEdit.Text = "Edit / Reset Password";
             btnEdit.UseVisualStyleBackColor = false;
             btnEdit.Click += btnEdit_Click;
-            // 
-            // tabPermissions
-            // 
             tabPermissions.BackColor = Color.FromArgb(24, 25, 33);
             tabPermissions.Controls.Add(clbPerms);
             tabPermissions.Controls.Add(pnlPermBottom);
@@ -192,9 +161,6 @@ namespace FitZoneGym.Forms
             tabPermissions.Size = new Size(200, 100);
             tabPermissions.TabIndex = 1;
             tabPermissions.Text = "Roles & Permissions";
-            // 
-            // clbPerms
-            // 
             clbPerms.BorderStyle = BorderStyle.None;
             clbPerms.CheckOnClick = true;
             clbPerms.Dock = DockStyle.Fill;
@@ -204,9 +170,6 @@ namespace FitZoneGym.Forms
             clbPerms.Name = "clbPerms";
             clbPerms.Size = new Size(180, -24);
             clbPerms.TabIndex = 0;
-            // 
-            // pnlPermBottom
-            // 
             pnlPermBottom.BackColor = Color.FromArgb(35, 36, 47);
             pnlPermBottom.Controls.Add(btnSavePerms);
             pnlPermBottom.Dock = DockStyle.Bottom;
@@ -214,9 +177,6 @@ namespace FitZoneGym.Forms
             pnlPermBottom.Name = "pnlPermBottom";
             pnlPermBottom.Size = new Size(180, 48);
             pnlPermBottom.TabIndex = 1;
-            // 
-            // btnSavePerms
-            // 
             btnSavePerms.BackColor = Color.FromArgb(255, 106, 0);
             btnSavePerms.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
             btnSavePerms.FlatAppearance.BorderSize = 0;
@@ -233,9 +193,6 @@ namespace FitZoneGym.Forms
             btnSavePerms.TabIndex = 0;
             btnSavePerms.Text = "Save Permissions";
             btnSavePerms.UseVisualStyleBackColor = false;
-            // 
-            // pnlPermTop
-            // 
             pnlPermTop.BackColor = Color.FromArgb(35, 36, 47);
             pnlPermTop.Controls.Add(lblRole);
             pnlPermTop.Controls.Add(cboRole);
@@ -245,9 +202,6 @@ namespace FitZoneGym.Forms
             pnlPermTop.Name = "pnlPermTop";
             pnlPermTop.Size = new Size(180, 56);
             pnlPermTop.TabIndex = 2;
-            // 
-            // lblRole
-            // 
             lblRole.AutoSize = true;
             lblRole.Font = new Font("Segoe UI", 8.5F);
             lblRole.ForeColor = Color.FromArgb(152, 155, 172);
@@ -256,9 +210,6 @@ namespace FitZoneGym.Forms
             lblRole.Size = new Size(43, 23);
             lblRole.TabIndex = 0;
             lblRole.Text = "Role";
-            // 
-            // cboRole
-            // 
             cboRole.BackColor = Color.FromArgb(46, 47, 60);
             cboRole.DropDownStyle = ComboBoxStyle.DropDownList;
             cboRole.FlatStyle = FlatStyle.Flat;
@@ -269,9 +220,6 @@ namespace FitZoneGym.Forms
             cboRole.Name = "cboRole";
             cboRole.Size = new Size(180, 33);
             cboRole.TabIndex = 1;
-            // 
-            // lblPermNote
-            // 
             lblPermNote.AutoSize = true;
             lblPermNote.Font = new Font("Segoe UI", 9F);
             lblPermNote.ForeColor = Color.FromArgb(152, 155, 172);
@@ -280,9 +228,6 @@ namespace FitZoneGym.Forms
             lblPermNote.Size = new Size(914, 25);
             lblPermNote.TabIndex = 2;
             lblPermNote.Text = "Administrators always have every permission. Managing staff, settings, backup and restore are administrator-only.";
-            // 
-            // tabLog
-            // 
             tabLog.BackColor = Color.FromArgb(24, 25, 33);
             tabLog.Controls.Add(dgvLog);
             tabLog.ForeColor = Color.FromArgb(244, 244, 248);
@@ -292,9 +237,6 @@ namespace FitZoneGym.Forms
             tabLog.Size = new Size(200, 100);
             tabLog.TabIndex = 2;
             tabLog.Text = "Activity Logs";
-            // 
-            // dgvLog
-            // 
             dgvLog.AllowUserToAddRows = false;
             dgvLog.AllowUserToDeleteRows = false;
             dgvLog.AllowUserToResizeRows = false;
@@ -340,9 +282,6 @@ namespace FitZoneGym.Forms
             dgvLog.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvLog.Size = new Size(180, 80);
             dgvLog.TabIndex = 0;
-            // 
-            // btnAdd
-            // 
             btnAdd.BackColor = Color.FromArgb(255, 106, 0);
             btnAdd.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
             btnAdd.FlatAppearance.BorderSize = 0;
@@ -360,9 +299,6 @@ namespace FitZoneGym.Forms
             btnAdd.Text = "+ Add Staff";
             btnAdd.UseVisualStyleBackColor = false;
             btnAdd.Click += btnAdd_Click;
-            // 
-            // StaffForm
-            // 
             AutoScaleDimensions = new SizeF(144F, 144F);
             ClientSize = new Size(1280, 760);
             Name = "StaffForm";

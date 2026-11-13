@@ -4,7 +4,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class PlansForm : ShellForm
     {
         private bool _canManage;

@@ -15,7 +15,6 @@ namespace FitZoneGym.Forms
 
         #region Windows Form Designer generated code
 
-        /// <summary>Designer generated: do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
             mainLayout = new TableLayoutPanel();
@@ -32,24 +31,9 @@ namespace FitZoneGym.Forms
             ((System.ComponentModel.ISupportInitialize)dgvPlans).BeginInit();
             footerPanel.SuspendLayout();
             SuspendLayout();
-            // 
-            // contentPanel
-            // 
             contentPanel.Controls.Add(mainLayout);
-            // 
-            // actionsFlow
-            // 
             actionsFlow.Controls.Add(btnAdd);
-            // 
-            // headerPanel
-            // 
-            // 
-            // titleLabel
-            // 
             titleLabel.Text = "Membership Plans";
-            // 
-            // mainLayout
-            // 
             mainLayout.BackColor = Color.FromArgb(24, 25, 33);
             mainLayout.ColumnCount = 1;
             mainLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
@@ -63,9 +47,6 @@ namespace FitZoneGym.Forms
             mainLayout.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
             mainLayout.Size = new Size(1018, 638);
             mainLayout.TabIndex = 0;
-            // 
-            // dgvPlans
-            // 
             dgvPlans.Dock = DockStyle.Fill;
             dgvPlans.Location = new Point(3, 3);
             dgvPlans.Name = "dgvPlans";
@@ -74,9 +55,6 @@ namespace FitZoneGym.Forms
             dgvPlans.TabIndex = 0;
             dgvPlans.CellDoubleClick += dgvPlans_CellDoubleClick;
             dgvPlans.SelectionChanged += dgvPlans_SelectionChanged;
-            // 
-            // footerPanel
-            // 
             footerPanel.BackColor = Color.FromArgb(24, 25, 33);
             footerPanel.Controls.Add(btnEdit);
             footerPanel.Controls.Add(btnToggle);
@@ -86,9 +64,6 @@ namespace FitZoneGym.Forms
             footerPanel.Name = "footerPanel";
             footerPanel.Size = new Size(1012, 44);
             footerPanel.TabIndex = 1;
-            // 
-            // btnEdit
-            // 
             btnEdit.Kind = FitZoneGym.Controls.ButtonKind.Primary;
             btnEdit.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnEdit.Location = new Point(0, 8);
@@ -98,9 +73,6 @@ namespace FitZoneGym.Forms
             btnEdit.TabIndex = 0;
             btnEdit.Text = "Edit";
             btnEdit.Click += btnEdit_Click;
-            // 
-            // btnToggle
-            // 
             btnToggle.Kind = FitZoneGym.Controls.ButtonKind.Secondary;
             btnToggle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnToggle.Location = new Point(110, 8);
@@ -110,9 +82,6 @@ namespace FitZoneGym.Forms
             btnToggle.TabIndex = 1;
             btnToggle.Text = "Deactivate";
             btnToggle.Click += btnToggle_Click;
-            // 
-            // lblNote
-            // 
             lblNote.ForeColor = Color.FromArgb(152, 155, 172);
             lblNote.AutoSize = true;
             lblNote.Font = new Font("Segoe UI", 9F);
@@ -121,9 +90,6 @@ namespace FitZoneGym.Forms
             lblNote.Size = new Size(763, 25);
             lblNote.TabIndex = 2;
             lblNote.Text = "Plans used by existing memberships are deactivated rather than deleted, so history stays intact.";
-            // 
-            // btnAdd
-            // 
             btnAdd.Kind = FitZoneGym.Controls.ButtonKind.Primary;
             btnAdd.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnAdd.Margin = new Padding(0);
@@ -132,9 +98,6 @@ namespace FitZoneGym.Forms
             btnAdd.TabIndex = 1;
             btnAdd.Text = "+ Add Plan";
             btnAdd.Click += btnAdd_Click;
-            // 
-            // PlansForm
-            // 
             AutoScaleDimensions = new SizeF(144F, 144F);
             ClientSize = new Size(1280, 760);
             Name = "PlansForm";

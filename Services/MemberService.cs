@@ -6,7 +6,6 @@ namespace FitZoneGym.Services
 {
     public static class MemberService
     {
-
         public static void Validate(Member m)
         {
             if (string.IsNullOrWhiteSpace(m.FullName)) throw new ValidationException("Full name is required.");
@@ -33,11 +32,11 @@ SELECT m.MemberID, m.FullName, m.ContactNumber, m.Email, m.AccountStatus,
        ms.MembershipID, p.PlanName, ms.StartDate, ms.ExpirationDate, ms.Status AS StoredStatus
 FROM Members m
 LEFT JOIN Memberships ms ON ms.MembershipID =
-     (SELECT MembershipID FROM Memberships WHERE MemberID = m.MemberID
-      ORDER BY ExpirationDate DESC, MembershipID DESC LIMIT 1)
+     (SELECT TOP 1 MembershipID FROM Memberships WHERE MemberID = m.MemberID
+      ORDER BY ExpirationDate DESC, MembershipID DESC)
 LEFT JOIN MembershipPlans p ON p.PlanID = ms.PlanID
-WHERE (@p0 = '' OR m.FullName LIKE '%' || @p0 || '%' OR m.MemberID LIKE '%' || @p0 || '%'
-       OR m.ContactNumber LIKE '%' || @p0 || '%')
+WHERE (@p0 = '' OR m.FullName LIKE '%' + @p0 + '%' OR m.MemberID LIKE '%' + @p0 + '%'
+       OR m.ContactNumber LIKE '%' + @p0 + '%')
 ORDER BY m.MemberID";
 
         public static DataTable Search(string text = "", string statusFilter = "All")
@@ -108,7 +107,7 @@ ORDER BY m.MemberID";
         {
             get
             {
-                string dir = Path.Combine(Path.GetDirectoryName(Db.FilePath), "Photos");
+                string dir = Path.Combine(Db.AppDataDir, "Photos");
                 Directory.CreateDirectory(dir);
                 return dir;
             }
@@ -141,7 +140,7 @@ ORDER BY m.MemberID";
             using var s = new DbSession(true);
             CheckDuplicate(s, m, null);
 
-            object max = s.Scalar("SELECT MAX(CAST(SUBSTR(MemberID, 3) AS INTEGER)) FROM Members");
+            object max = s.Scalar("SELECT MAX(TRY_CAST(SUBSTRING(MemberID, 3, 20) AS INT)) FROM Members");
             int next = (max == null ? 0 : Convert.ToInt32(max)) + 1;
             m.MemberId = "M-" + next.ToString("000");
 
@@ -149,7 +148,6 @@ ORDER BY m.MemberID";
                      VALUES (@p0,@p1,@p2,@p3,@p4,@p5,@p6,@p7,'Active',@p8,@p9)",
                 m.MemberId, m.FullName.Trim(), m.ContactNumber.Trim(), Nz(m.Email), Nz(m.Gender), m.BirthDate, Nz(m.Address),
                 m.RegistrationDate, Nz(m.Notes), Nz(m.PhotoPath));
-            Audit.Log(s, "Member added", m.MemberId + " " + m.FullName.Trim());
             s.Commit();
             return m.MemberId;
         }
@@ -166,7 +164,6 @@ ORDER BY m.MemberID";
                      Address=@p6, Notes=@p7, AccountStatus=@p8, PhotoPath=@p9 WHERE MemberID=@p0",
                 m.MemberId, m.FullName.Trim(), m.ContactNumber.Trim(), Nz(m.Email), Nz(m.Gender), m.BirthDate,
                 Nz(m.Address), Nz(m.Notes), m.AccountStatus, Nz(m.PhotoPath));
-            Audit.Log(s, "Member updated", m.MemberId + " " + m.FullName.Trim());
             s.Commit();
         }
 
@@ -176,7 +173,6 @@ ORDER BY m.MemberID";
             using var s = new DbSession(true);
             int n = s.Exec("UPDATE Members SET AccountStatus = @p1 WHERE MemberID = @p0", memberId, active ? "Active" : "Inactive");
             if (n == 0) throw new ValidationException("Member not found.");
-            Audit.Log(s, active ? "Member activated" : "Member deactivated", memberId);
             s.Commit();
         }
 
@@ -236,14 +232,11 @@ ORDER BY m.MemberID";
             {
                 s.Exec("INSERT INTO MembershipPlans(PlanName, DurationMonths, Fee, Description, IsActive) VALUES (@p0,@p1,@p2,@p3,1)",
                     p.PlanName.Trim(), p.DurationMonths, p.Fee, p.Description);
-                Audit.Log(s, "Plan added", p.PlanName.Trim());
             }
             else
             {
-
                 s.Exec("UPDATE MembershipPlans SET PlanName=@p1, DurationMonths=@p2, Fee=@p3, Description=@p4 WHERE PlanID=@p0",
                     p.PlanId, p.PlanName.Trim(), p.DurationMonths, p.Fee, p.Description);
-                Audit.Log(s, "Plan updated", p.PlanName.Trim());
             }
             s.Commit();
         }
@@ -252,7 +245,6 @@ ORDER BY m.MemberID";
         {
             Session.Require(Perm.ManagePlans);
             DbSession.X("UPDATE MembershipPlans SET IsActive = @p1 WHERE PlanID = @p0", planId, active);
-            Audit.Log(active ? "Plan activated" : "Plan deactivated", "PlanID " + planId);
         }
     }
 }

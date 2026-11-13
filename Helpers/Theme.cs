@@ -2,16 +2,13 @@ using System.Drawing.Drawing2D;
 
 namespace FitZoneGym
 {
-
     public static class Theme
     {
-
         private static readonly Color OldText = Color.FromArgb(31, 41, 55);
         private static readonly Color OldNavy = Color.FromArgb(15, 35, 66);
         private static readonly Color OldBlue = Color.FromArgb(30, 111, 240);
         private static readonly Color OldBg = Color.FromArgb(243, 246, 251);
         private static readonly Color OldMuted = Color.FromArgb(107, 114, 128);
-        private static readonly Color OldBorder = Color.FromArgb(214, 221, 232);
         private static readonly Color OldGreen = Color.FromArgb(22, 163, 74);
         private static readonly Color OldAmber = Color.FromArgb(245, 158, 11);
         private static readonly Color OldRed = Color.FromArgb(220, 38, 38);

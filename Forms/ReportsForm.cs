@@ -2,7 +2,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class ReportsForm : ShellForm
     {
         protected override string NavKey { get { return "reports"; } }
@@ -26,26 +25,6 @@ namespace FitZoneGym.Forms
                 Ui.Bind(dgvReport, r.Data, null, money, dates);
                 lblSummary.Text = r.Summary + (r.Data.Rows.Count == 0 ? "   (no records in this period)" : "");
             });
-        }
-
-        private void btnExport_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void titleLabel_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void ReportsForm_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        private void contentPanel_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

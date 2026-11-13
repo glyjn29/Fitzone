@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Administrator\\Downloads\\fitzone_final_picture_member\\final na toh promiseeee\\FitZoneGym.csproj": {}
+    "C:\\Users\\Administrator\\Downloads\\FitZoneGym_Gymora_final\\FitZoneGym_Gymora 3\\FitZoneGym_Gymora\\FitZoneGym.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Administrator\\Downloads\\fitzone_final_picture_member\\final na toh promiseeee\\FitZoneGym.csproj": {
+    "C:\\Users\\Administrator\\Downloads\\FitZoneGym_Gymora_final\\FitZoneGym_Gymora 3\\FitZoneGym_Gymora\\FitZoneGym.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Administrator\\Downloads\\fitzone_final_picture_member\\final na toh promiseeee\\FitZoneGym.csproj",
+        "projectUniqueName": "C:\\Users\\Administrator\\Downloads\\FitZoneGym_Gymora_final\\FitZoneGym_Gymora 3\\FitZoneGym_Gymora\\FitZoneGym.csproj",
         "projectName": "FitZoneGym",
-        "projectPath": "C:\\Users\\Administrator\\Downloads\\fitzone_final_picture_member\\final na toh promiseeee\\FitZoneGym.csproj",
+        "projectPath": "C:\\Users\\Administrator\\Downloads\\FitZoneGym_Gymora_final\\FitZoneGym_Gymora 3\\FitZoneGym_Gymora\\FitZoneGym.csproj",
         "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Administrator\\Downloads\\fitzone_final_picture_member\\final na toh promiseeee\\obj\\",
+        "outputPath": "C:\\Users\\Administrator\\Downloads\\FitZoneGym_Gymora_final\\FitZoneGym_Gymora 3\\FitZoneGym_Gymora\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -52,9 +52,9 @@
           "framework": "net8.0-windows7.0",
           "targetAlias": "net8.0-windows",
           "dependencies": {
-            "Microsoft.Data.Sqlite": {
+            "Microsoft.Data.SqlClient": {
               "target": "Package",
-              "version": "[8.0.10, )"
+              "version": "[5.2.2, )"
             }
           },
           "imports": [

@@ -15,7 +15,6 @@ namespace FitZoneGym.Forms
 
         #region Windows Form Designer generated code
 
-        /// <summary>Designer generated: do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LoginForm));
@@ -36,9 +35,6 @@ namespace FitZoneGym.Forms
             pnlBrand.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
-            // 
-            // pnlBrand
-            // 
             pnlBrand.BackColor = Color.Black;
             pnlBrand.BackgroundImage = Properties.Resources.abstract_background_animation_flying_arrow_video;
             pnlBrand.BackgroundImageLayout = ImageLayout.Stretch;
@@ -48,9 +44,6 @@ namespace FitZoneGym.Forms
             pnlBrand.Name = "pnlBrand";
             pnlBrand.Size = new Size(443, 579);
             pnlBrand.TabIndex = 0;
-            // 
-            // lblTagline
-            // 
             lblTagline.BackColor = Color.Transparent;
             lblTagline.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTagline.ForeColor = Color.White;
@@ -60,10 +53,6 @@ namespace FitZoneGym.Forms
             lblTagline.TabIndex = 2;
             lblTagline.Text = "STRONGER TODAY,\nHEALTHIER TOMORROW";
             lblTagline.TextAlign = ContentAlignment.MiddleCenter;
-            lblTagline.Click += lblTagline_Click;
-            // 
-            // pictureBox1
-            // 
             pictureBox1.BackColor = Color.Transparent;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(0, 0);
@@ -72,9 +61,6 @@ namespace FitZoneGym.Forms
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
             pictureBox1.TabIndex = 3;
             pictureBox1.TabStop = false;
-            // 
-            // lblLoginTitle
-            // 
             lblLoginTitle.AutoSize = true;
             lblLoginTitle.BackColor = Color.FromArgb(255, 128, 0);
             lblLoginTitle.Font = new Font("Segoe UI Semibold", 20F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -84,9 +70,6 @@ namespace FitZoneGym.Forms
             lblLoginTitle.Size = new Size(324, 54);
             lblLoginTitle.TabIndex = 1;
             lblLoginTitle.Text = "WELCOME BACK";
-            // 
-            // lblSubtitle
-            // 
             lblSubtitle.AutoSize = true;
             lblSubtitle.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSubtitle.ForeColor = Color.FromArgb(224, 224, 224);
@@ -95,9 +78,6 @@ namespace FitZoneGym.Forms
             lblSubtitle.Size = new Size(264, 28);
             lblSubtitle.TabIndex = 2;
             lblSubtitle.Text = "Sign in to manage your gym.";
-            // 
-            // lblUser
-            // 
             lblUser.AutoSize = true;
             lblUser.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblUser.ForeColor = Color.Silver;
@@ -106,9 +86,6 @@ namespace FitZoneGym.Forms
             lblUser.Size = new Size(124, 32);
             lblUser.TabIndex = 3;
             lblUser.Text = "Username";
-            // 
-            // txtUser
-            // 
             txtUser.BackColor = SystemColors.WindowFrame;
             txtUser.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtUser.ForeColor = Color.White;
@@ -117,10 +94,6 @@ namespace FitZoneGym.Forms
             txtUser.RightToLeft = RightToLeft.No;
             txtUser.Size = new Size(507, 34);
             txtUser.TabIndex = 4;
-            txtUser.TextChanged += txtUser_TextChanged;
-            // 
-            // lblPass
-            // 
             lblPass.AutoSize = true;
             lblPass.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPass.ForeColor = Color.Silver;
@@ -129,9 +102,6 @@ namespace FitZoneGym.Forms
             lblPass.Size = new Size(115, 32);
             lblPass.TabIndex = 5;
             lblPass.Text = "Password";
-            // 
-            // txtPass
-            // 
             txtPass.BackColor = SystemColors.WindowFrame;
             txtPass.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtPass.ForeColor = Color.White;
@@ -140,9 +110,6 @@ namespace FitZoneGym.Forms
             txtPass.Size = new Size(403, 34);
             txtPass.TabIndex = 6;
             txtPass.UseSystemPasswordChar = true;
-            // 
-            // chkShow
-            // 
             chkShow.AutoSize = true;
             chkShow.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             chkShow.ForeColor = Color.White;
@@ -152,9 +119,6 @@ namespace FitZoneGym.Forms
             chkShow.TabIndex = 7;
             chkShow.Text = "Show";
             chkShow.CheckedChanged += chkShow_CheckedChanged;
-            // 
-            // chkRemember
-            // 
             chkRemember.AutoSize = true;
             chkRemember.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             chkRemember.ForeColor = Color.White;
@@ -163,9 +127,6 @@ namespace FitZoneGym.Forms
             chkRemember.Size = new Size(164, 32);
             chkRemember.TabIndex = 8;
             chkRemember.Text = "Remember me";
-            // 
-            // btnLogin
-            // 
             btnLogin.BackColor = Color.FromArgb(255, 128, 0);
             btnLogin.Cursor = Cursors.Hand;
             btnLogin.FlatAppearance.BorderColor = Color.FromArgb(30, 111, 240);
@@ -180,9 +141,6 @@ namespace FitZoneGym.Forms
             btnLogin.Text = "LOGIN";
             btnLogin.UseVisualStyleBackColor = false;
             btnLogin.Click += btnLogin_Click;
-            // 
-            // btnCancel
-            // 
             btnCancel.BackColor = SystemColors.WindowFrame;
             btnCancel.Cursor = Cursors.Hand;
             btnCancel.FlatAppearance.BorderColor = Color.FromArgb(214, 221, 232);
@@ -197,9 +155,6 @@ namespace FitZoneGym.Forms
             btnCancel.Text = "Exit";
             btnCancel.UseVisualStyleBackColor = false;
             btnCancel.Click += btnCancel_Click;
-            // 
-            // lblMessage
-            // 
             lblMessage.AutoSize = true;
             lblMessage.Font = new Font("Segoe UI", 10F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblMessage.ForeColor = Color.FromArgb(255, 128, 128);
@@ -208,10 +163,6 @@ namespace FitZoneGym.Forms
             lblMessage.Size = new Size(377, 28);
             lblMessage.TabIndex = 12;
             lblMessage.Text = "                                                                         ";
-            lblMessage.Click += lblMessage_Click;
-            // 
-            // LoginForm
-            // 
             AcceptButton = btnLogin;
             AutoScaleDimensions = new SizeF(144F, 144F);
             AutoScaleMode = AutoScaleMode.Dpi;
@@ -236,7 +187,6 @@ namespace FitZoneGym.Forms
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "GYMMORA - Login";
-            Load += LoginForm_Load;
             pnlBrand.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);

@@ -1,10 +1,4 @@
-
-using System;
 using System.ComponentModel;
-using System.Drawing;
-using System.Linq;
-using System.Windows.Forms;
-using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
@@ -135,10 +129,6 @@ namespace FitZoneGym.Forms
         private void logoutButton_Click(object sender, EventArgs e)
         {
             Nav.Logout(this);
-        }
-
-        private void contentPanel_Paint(object sender, PaintEventArgs e)
-        {
         }
     }
 }

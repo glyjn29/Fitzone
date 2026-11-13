@@ -15,7 +15,6 @@ namespace FitZoneGym.Forms
 
         #region Windows Form Designer generated code
 
-        /// <summary>Designer generated: do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
             lblName = new Label();
@@ -29,9 +28,6 @@ namespace FitZoneGym.Forms
             btnSave = new FitZoneGym.Controls.ThemedButton();
             btnCancel = new FitZoneGym.Controls.ThemedButton();
             SuspendLayout();
-            // 
-            // lblName
-            // 
             lblName.ForeColor = Color.FromArgb(244, 244, 248);
             lblName.Name = "lblName";
             lblName.AutoSize = true;
@@ -39,9 +35,6 @@ namespace FitZoneGym.Forms
             lblName.Font = new Font("Segoe UI", 9.5F);
             lblName.Location = new Point(20, 22);
             lblName.TabIndex = 0;
-            // 
-            // txtName
-            // 
             txtName.BackColor = Color.FromArgb(46, 47, 60);
             txtName.ForeColor = Color.FromArgb(244, 244, 248);
             txtName.Name = "txtName";
@@ -50,9 +43,6 @@ namespace FitZoneGym.Forms
             txtName.Size = new Size(280, 25);
             txtName.Location = new Point(160, 18);
             txtName.TabIndex = 1;
-            // 
-            // lblMonths
-            // 
             lblMonths.ForeColor = Color.FromArgb(244, 244, 248);
             lblMonths.Name = "lblMonths";
             lblMonths.AutoSize = true;
@@ -60,9 +50,6 @@ namespace FitZoneGym.Forms
             lblMonths.Font = new Font("Segoe UI", 9.5F);
             lblMonths.Location = new Point(20, 62);
             lblMonths.TabIndex = 2;
-            // 
-            // numMonths
-            // 
             numMonths.BorderStyle = BorderStyle.FixedSingle;
             numMonths.BackColor = Color.FromArgb(46, 47, 60);
             numMonths.ForeColor = Color.FromArgb(244, 244, 248);
@@ -76,9 +63,6 @@ namespace FitZoneGym.Forms
             numMonths.Size = new Size(120, 25);
             numMonths.Location = new Point(160, 58);
             numMonths.TabIndex = 3;
-            // 
-            // lblFee
-            // 
             lblFee.ForeColor = Color.FromArgb(244, 244, 248);
             lblFee.Name = "lblFee";
             lblFee.AutoSize = true;
@@ -86,9 +70,6 @@ namespace FitZoneGym.Forms
             lblFee.Font = new Font("Segoe UI", 9.5F);
             lblFee.Location = new Point(20, 102);
             lblFee.TabIndex = 4;
-            // 
-            // numFee
-            // 
             numFee.BorderStyle = BorderStyle.FixedSingle;
             numFee.BackColor = Color.FromArgb(46, 47, 60);
             numFee.ForeColor = Color.FromArgb(244, 244, 248);
@@ -102,9 +83,6 @@ namespace FitZoneGym.Forms
             numFee.Size = new Size(160, 25);
             numFee.Location = new Point(160, 98);
             numFee.TabIndex = 5;
-            // 
-            // lblDesc
-            // 
             lblDesc.ForeColor = Color.FromArgb(244, 244, 248);
             lblDesc.Name = "lblDesc";
             lblDesc.AutoSize = true;
@@ -112,9 +90,6 @@ namespace FitZoneGym.Forms
             lblDesc.Font = new Font("Segoe UI", 9.5F);
             lblDesc.Location = new Point(20, 142);
             lblDesc.TabIndex = 6;
-            // 
-            // txtDesc
-            // 
             txtDesc.BackColor = Color.FromArgb(46, 47, 60);
             txtDesc.ForeColor = Color.FromArgb(244, 244, 248);
             txtDesc.Name = "txtDesc";
@@ -124,9 +99,6 @@ namespace FitZoneGym.Forms
             txtDesc.Multiline = true;
             txtDesc.Location = new Point(160, 138);
             txtDesc.TabIndex = 7;
-            // 
-            // btnSave
-            // 
             btnSave.Kind = FitZoneGym.Controls.ButtonKind.Primary;
             btnSave.Name = "btnSave";
             btnSave.Text = "Save";
@@ -136,9 +108,6 @@ namespace FitZoneGym.Forms
             btnSave.Location = new Point(220, 216);
             btnSave.TabIndex = 8;
             btnSave.Click += new System.EventHandler(btnSave_Click);
-            // 
-            // btnCancel
-            // 
             btnCancel.Kind = FitZoneGym.Controls.ButtonKind.Secondary;
             btnCancel.Name = "btnCancel";
             btnCancel.Text = "Cancel";
@@ -148,9 +117,6 @@ namespace FitZoneGym.Forms
             btnCancel.Location = new Point(340, 216);
             btnCancel.DialogResult = DialogResult.Cancel;
             btnCancel.TabIndex = 9;
-            // 
-            // PlanEditForm
-            // 
             BackColor = Color.FromArgb(24, 25, 33);
             ForeColor = Color.FromArgb(244, 244, 248);
             AutoScaleDimensions = new SizeF(96F, 96F);

@@ -15,7 +15,6 @@ namespace FitZoneGym.Forms
 
         #region Windows Form Designer generated code
 
-        /// <summary>Designer generated: do not modify the contents of this method with the code editor.</summary>
         private void InitializeComponent()
         {
             lblTitle = new Label();
@@ -23,9 +22,6 @@ namespace FitZoneGym.Forms
             btnYes = new FitZoneGym.Controls.ThemedButton();
             btnNo = new FitZoneGym.Controls.ThemedButton();
             SuspendLayout();
-            // 
-            // lblTitle
-            // 
             lblTitle.BackColor = Color.FromArgb(35, 36, 47);
             lblTitle.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTitle.ForeColor = Color.White;
@@ -35,9 +31,6 @@ namespace FitZoneGym.Forms
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Confirm Logout";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblMessage
-            // 
             lblMessage.Font = new Font("Segoe UI", 9.5F);
             lblMessage.ForeColor = Color.FromArgb(244, 244, 248);
             lblMessage.Location = new Point(23, 101);
@@ -46,9 +39,6 @@ namespace FitZoneGym.Forms
             lblMessage.TabIndex = 1;
             lblMessage.Text = "Are you sure you want to logout?";
             lblMessage.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // btnYes
-            // 
             btnYes.BackColor = Color.FromArgb(255, 106, 0);
             btnYes.DialogResult = DialogResult.Yes;
             btnYes.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
@@ -66,9 +56,6 @@ namespace FitZoneGym.Forms
             btnYes.TabIndex = 2;
             btnYes.Text = "Yes";
             btnYes.UseVisualStyleBackColor = false;
-            // 
-            // btnNo
-            // 
             btnNo.BackColor = Color.FromArgb(46, 47, 60);
             btnNo.DialogResult = DialogResult.No;
             btnNo.FlatAppearance.BorderColor = Color.FromArgb(58, 60, 76);
@@ -84,9 +71,6 @@ namespace FitZoneGym.Forms
             btnNo.TabIndex = 3;
             btnNo.Text = "No";
             btnNo.UseVisualStyleBackColor = false;
-            // 
-            // LogoutDialog
-            // 
             AcceptButton = btnYes;
             AutoScaleDimensions = new SizeF(144F, 144F);
             AutoScaleMode = AutoScaleMode.Dpi;

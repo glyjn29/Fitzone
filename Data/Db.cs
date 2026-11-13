@@ -1,23 +1,85 @@
 using System.Data;
 using System.Globalization;
-using Microsoft.Data.Sqlite;
+using Microsoft.Data.SqlClient;
 
 namespace FitZoneGym.Data
 {
-
     public static class Db
     {
-        public static string FilePath
+        public const string LocalDbServer = @"(LocalDB)\MSSQLLocalDB";
+        public const string FileName = "Gymora.mdf";
+
+        private static string _filePath;
+
+        public static string AppDataDir
         {
             get
             {
                 string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FitZoneGym");
                 Directory.CreateDirectory(dir);
-                return Path.Combine(dir, "fitzone.db");
+                return dir;
             }
         }
 
-        public static string ConnectionString => $"Data Source={FilePath};Pooling=False";
+        public static string FilePath => _filePath ??= Locate();
+
+        private static string Locate()
+        {
+            string projectDir = FindProjectDir();
+            if (projectDir != null) return Path.Combine(projectDir, FileName);
+            return Path.Combine(AppDataDir, FileName);
+        }
+
+        private static string FindProjectDir()
+        {
+            string dir = AppContext.BaseDirectory;
+            for (int i = 0; i < 8 && !string.IsNullOrEmpty(dir); i++)
+            {
+                if (File.Exists(Path.Combine(dir, "FitZoneGym.csproj"))) return dir;
+                dir = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+            }
+            return null;
+        }
+
+        public static string ConnectionString => new SqlConnectionStringBuilder
+        {
+            DataSource = LocalDbServer,
+            AttachDBFilename = FilePath,
+            IntegratedSecurity = true,
+            Encrypt = false,
+            ConnectTimeout = 30,
+        }.ConnectionString;
+
+        private static string MasterConnectionString => new SqlConnectionStringBuilder
+        {
+            DataSource = LocalDbServer,
+            InitialCatalog = "master",
+            IntegratedSecurity = true,
+            Encrypt = false,
+            ConnectTimeout = 30,
+        }.ConnectionString;
+
+        public static void EnsureDatabaseFile()
+        {
+            if (File.Exists(FilePath)) return;
+            Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+
+            string tempName = "Gymora_" + Guid.NewGuid().ToString("N");
+            string log = Path.Combine(Path.GetDirectoryName(FilePath), Path.GetFileNameWithoutExtension(FilePath) + "_log.ldf");
+
+            using var c = new SqlConnection(MasterConnectionString);
+            c.Open();
+            RunMaster(c, "CREATE DATABASE [" + tempName + "] ON PRIMARY (NAME = N'Gymora', FILENAME = N'" + FilePath.Replace("'", "''") +
+                         "') LOG ON (NAME = N'Gymora_log', FILENAME = N'" + log.Replace("'", "''") + "')");
+            RunMaster(c, "EXEC master.dbo.sp_detach_db @dbname = N'" + tempName + "', @skipchecks = 'true'");
+        }
+
+        private static void RunMaster(SqlConnection c, string sql)
+        {
+            using var cmd = c.CreateCommand();
+            cmd.CommandText = sql;
+            cmd.ExecuteNonQuery();
+        }
 
         public const string DateFormat = "yyyy-MM-dd";
 
@@ -36,24 +98,17 @@ namespace FitZoneGym.Data
 
     public sealed class DbSession : IDisposable
     {
-        private readonly SqliteConnection _conn;
-        private SqliteTransaction _tx;
+        private readonly SqlConnection _conn;
+        private SqlTransaction _tx;
 
         public DbSession(bool transaction = false)
         {
-            _conn = new SqliteConnection(Db.ConnectionString);
+            _conn = new SqlConnection(Db.ConnectionString);
             _conn.Open();
-            using (var pragma = _conn.CreateCommand())
-            {
-                pragma.CommandText = "PRAGMA foreign_keys = ON;";
-                pragma.ExecuteNonQuery();
-            }
             if (transaction) _tx = _conn.BeginTransaction();
         }
 
-        public SqliteConnection Connection => _conn;
-
-        private SqliteCommand Cmd(string sql, object[] args)
+        private SqlCommand Cmd(string sql, object[] args)
         {
             var cmd = _conn.CreateCommand();
             cmd.Transaction = _tx;
@@ -63,7 +118,7 @@ namespace FitZoneGym.Data
                 object v = args[i];
                 if (v == null) v = DBNull.Value;
                 else if (v is DateTime dt) v = Db.D(dt);
-                else if (v is decimal m) v = (double)Math.Round(m, 2);
+                else if (v is decimal m) v = Math.Round(m, 2);
                 else if (v is bool b) v = b ? 1 : 0;
                 cmd.Parameters.AddWithValue("@p" + i, v);
             }
@@ -78,8 +133,7 @@ namespace FitZoneGym.Data
 
         public long Insert(string sql, params object[] args)
         {
-            Exec(sql, args);
-            using var cmd = Cmd("SELECT last_insert_rowid();", Array.Empty<object>());
+            using var cmd = Cmd(sql + "; SELECT CAST(SCOPE_IDENTITY() AS bigint);", args);
             return Convert.ToInt64(cmd.ExecuteScalar());
         }
 
@@ -96,6 +150,11 @@ namespace FitZoneGym.Data
             using var reader = cmd.ExecuteReader();
             var table = new DataTable();
             table.Load(reader);
+            foreach (DataColumn c in table.Columns)
+            {
+                c.ReadOnly = false;
+                if (c.DataType == typeof(string)) c.MaxLength = -1;
+            }
             return table;
         }
 

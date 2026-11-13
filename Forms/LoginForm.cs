@@ -2,7 +2,6 @@ using FitZoneGym.Services;
 
 namespace FitZoneGym.Forms
 {
-
     public partial class LoginForm : Form
     {
         private readonly System.Windows.Forms.Timer _lock = new System.Windows.Forms.Timer { Interval = 1000 };
@@ -77,28 +76,8 @@ namespace FitZoneGym.Forms
             }
             catch (Exception ex)
             {
-                Audit.Error("Error", ex.ToString());
                 lblMessage.Text = "Could not sign in: " + ex.Message;
             }
-        }
-
-        private void LoginForm_Load(object sender, EventArgs e)
-        {
-        }
-
-        private void lblTagline_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtUser_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void lblMessage_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }

@@ -1,6 +1,5 @@
 namespace FitZoneGym.Controls
 {
-
     public class DonutChart : Control
     {
         [System.ComponentModel.Browsable(false), System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
