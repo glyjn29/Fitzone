@@ -44,6 +44,9 @@ namespace FitZoneGym.Forms
             btnCancel = new FitZoneGym.Controls.ThemedButton();
             ((System.ComponentModel.ISupportInitialize)picPhoto).BeginInit();
             SuspendLayout();
+            // 
+            // picPhoto
+            // 
             picPhoto.BackColor = Color.FromArgb(46, 47, 60);
             picPhoto.BorderStyle = BorderStyle.FixedSingle;
             picPhoto.Location = new Point(570, 20);
@@ -52,6 +55,9 @@ namespace FitZoneGym.Forms
             picPhoto.SizeMode = PictureBoxSizeMode.Zoom;
             picPhoto.TabIndex = 22;
             picPhoto.TabStop = false;
+            // 
+            // btnPhoto
+            // 
             btnPhoto.BackColor = Color.FromArgb(255, 106, 0);
             btnPhoto.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
             btnPhoto.FlatAppearance.BorderSize = 0;
@@ -68,6 +74,9 @@ namespace FitZoneGym.Forms
             btnPhoto.Text = "Choose Photo";
             btnPhoto.UseVisualStyleBackColor = false;
             btnPhoto.Click += btnPhoto_Click;
+            // 
+            // btnRemovePhoto
+            // 
             btnRemovePhoto.BackColor = Color.FromArgb(46, 47, 60);
             btnRemovePhoto.FlatAppearance.BorderColor = Color.FromArgb(58, 60, 76);
             btnRemovePhoto.FlatAppearance.MouseDownBackColor = Color.FromArgb(46, 47, 60);
@@ -82,6 +91,9 @@ namespace FitZoneGym.Forms
             btnRemovePhoto.Text = "Remove Photo";
             btnRemovePhoto.UseVisualStyleBackColor = false;
             btnRemovePhoto.Click += btnRemovePhoto_Click;
+            // 
+            // lblName
+            // 
             lblName.AutoSize = true;
             lblName.Font = new Font("Segoe UI", 9.5F);
             lblName.ForeColor = Color.FromArgb(244, 244, 248);
@@ -90,6 +102,9 @@ namespace FitZoneGym.Forms
             lblName.Size = new Size(107, 25);
             lblName.TabIndex = 0;
             lblName.Text = "Full name *";
+            // 
+            // txtName
+            // 
             txtName.BackColor = Color.FromArgb(46, 47, 60);
             txtName.BorderStyle = BorderStyle.FixedSingle;
             txtName.Font = new Font("Segoe UI", 9.5F);
@@ -98,6 +113,9 @@ namespace FitZoneGym.Forms
             txtName.Name = "txtName";
             txtName.Size = new Size(360, 33);
             txtName.TabIndex = 1;
+            // 
+            // lblContact
+            // 
             lblContact.AutoSize = true;
             lblContact.Font = new Font("Segoe UI", 9.5F);
             lblContact.ForeColor = Color.FromArgb(244, 244, 248);
@@ -106,6 +124,9 @@ namespace FitZoneGym.Forms
             lblContact.Size = new Size(161, 25);
             lblContact.TabIndex = 2;
             lblContact.Text = "Contact number *";
+            // 
+            // txtContact
+            // 
             txtContact.BackColor = Color.FromArgb(46, 47, 60);
             txtContact.BorderStyle = BorderStyle.FixedSingle;
             txtContact.Font = new Font("Segoe UI", 9.5F);
@@ -114,6 +135,9 @@ namespace FitZoneGym.Forms
             txtContact.Name = "txtContact";
             txtContact.Size = new Size(343, 33);
             txtContact.TabIndex = 3;
+            // 
+            // lblEmail
+            // 
             lblEmail.AutoSize = true;
             lblEmail.Font = new Font("Segoe UI", 9.5F);
             lblEmail.ForeColor = Color.FromArgb(244, 244, 248);
@@ -122,6 +146,9 @@ namespace FitZoneGym.Forms
             lblEmail.Size = new Size(58, 25);
             lblEmail.TabIndex = 4;
             lblEmail.Text = "Email";
+            // 
+            // txtEmail
+            // 
             txtEmail.BackColor = Color.FromArgb(46, 47, 60);
             txtEmail.BorderStyle = BorderStyle.FixedSingle;
             txtEmail.Font = new Font("Segoe UI", 9.5F);
@@ -130,6 +157,9 @@ namespace FitZoneGym.Forms
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(360, 33);
             txtEmail.TabIndex = 5;
+            // 
+            // lblGender
+            // 
             lblGender.AutoSize = true;
             lblGender.Font = new Font("Segoe UI", 9.5F);
             lblGender.ForeColor = Color.FromArgb(244, 244, 248);
@@ -138,6 +168,9 @@ namespace FitZoneGym.Forms
             lblGender.Size = new Size(74, 25);
             lblGender.TabIndex = 6;
             lblGender.Text = "Gender";
+            // 
+            // cboGender
+            // 
             cboGender.BackColor = Color.FromArgb(46, 47, 60);
             cboGender.DropDownStyle = ComboBoxStyle.DropDownList;
             cboGender.FlatStyle = FlatStyle.Flat;
@@ -148,6 +181,9 @@ namespace FitZoneGym.Forms
             cboGender.Name = "cboGender";
             cboGender.Size = new Size(160, 33);
             cboGender.TabIndex = 7;
+            // 
+            // lblBirth
+            // 
             lblBirth.AutoSize = true;
             lblBirth.Font = new Font("Segoe UI", 9.5F);
             lblBirth.ForeColor = Color.FromArgb(244, 244, 248);
@@ -156,6 +192,9 @@ namespace FitZoneGym.Forms
             lblBirth.Size = new Size(118, 25);
             lblBirth.TabIndex = 8;
             lblBirth.Text = "Date of birth";
+            // 
+            // dtpBirth
+            // 
             dtpBirth.CalendarForeColor = Color.FromArgb(244, 244, 248);
             dtpBirth.CalendarMonthBackground = Color.FromArgb(46, 47, 60);
             dtpBirth.CalendarTitleBackColor = Color.FromArgb(255, 106, 0);
@@ -169,6 +208,9 @@ namespace FitZoneGym.Forms
             dtpBirth.ShowCheckBox = true;
             dtpBirth.Size = new Size(160, 33);
             dtpBirth.TabIndex = 9;
+            // 
+            // lblAddress
+            // 
             lblAddress.AutoSize = true;
             lblAddress.Font = new Font("Segoe UI", 9.5F);
             lblAddress.ForeColor = Color.FromArgb(244, 244, 248);
@@ -177,6 +219,9 @@ namespace FitZoneGym.Forms
             lblAddress.Size = new Size(79, 25);
             lblAddress.TabIndex = 10;
             lblAddress.Text = "Address";
+            // 
+            // txtAddress
+            // 
             txtAddress.BackColor = Color.FromArgb(46, 47, 60);
             txtAddress.BorderStyle = BorderStyle.FixedSingle;
             txtAddress.Font = new Font("Segoe UI", 9.5F);
@@ -186,6 +231,9 @@ namespace FitZoneGym.Forms
             txtAddress.Name = "txtAddress";
             txtAddress.Size = new Size(360, 60);
             txtAddress.TabIndex = 11;
+            // 
+            // lblNotes
+            // 
             lblNotes.AutoSize = true;
             lblNotes.Font = new Font("Segoe UI", 9.5F);
             lblNotes.ForeColor = Color.FromArgb(244, 244, 248);
@@ -194,6 +242,9 @@ namespace FitZoneGym.Forms
             lblNotes.Size = new Size(61, 25);
             lblNotes.TabIndex = 12;
             lblNotes.Text = "Notes";
+            // 
+            // txtNotes
+            // 
             txtNotes.BackColor = Color.FromArgb(46, 47, 60);
             txtNotes.BorderStyle = BorderStyle.FixedSingle;
             txtNotes.Font = new Font("Segoe UI", 9.5F);
@@ -203,6 +254,9 @@ namespace FitZoneGym.Forms
             txtNotes.Name = "txtNotes";
             txtNotes.Size = new Size(360, 60);
             txtNotes.TabIndex = 13;
+            // 
+            // lblStatus
+            // 
             lblStatus.AutoSize = true;
             lblStatus.Font = new Font("Segoe UI", 9.5F);
             lblStatus.ForeColor = Color.FromArgb(244, 244, 248);
@@ -211,6 +265,9 @@ namespace FitZoneGym.Forms
             lblStatus.Size = new Size(135, 25);
             lblStatus.TabIndex = 14;
             lblStatus.Text = "Account status";
+            // 
+            // cboStatus
+            // 
             cboStatus.BackColor = Color.FromArgb(46, 47, 60);
             cboStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cboStatus.FlatStyle = FlatStyle.Flat;
@@ -221,6 +278,9 @@ namespace FitZoneGym.Forms
             cboStatus.Name = "cboStatus";
             cboStatus.Size = new Size(237, 33);
             cboStatus.TabIndex = 15;
+            // 
+            // lblPlan
+            // 
             lblPlan.AutoSize = true;
             lblPlan.Font = new Font("Segoe UI", 9.5F);
             lblPlan.ForeColor = Color.FromArgb(244, 244, 248);
@@ -229,6 +289,9 @@ namespace FitZoneGym.Forms
             lblPlan.Size = new Size(173, 25);
             lblPlan.TabIndex = 16;
             lblPlan.Text = "Membership Status";
+            // 
+            // cboPlan
+            // 
             cboPlan.BackColor = Color.FromArgb(46, 47, 60);
             cboPlan.DropDownStyle = ComboBoxStyle.DropDownList;
             cboPlan.FlatStyle = FlatStyle.Flat;
@@ -238,14 +301,20 @@ namespace FitZoneGym.Forms
             cboPlan.Name = "cboPlan";
             cboPlan.Size = new Size(237, 33);
             cboPlan.TabIndex = 17;
+            // 
+            // lblStart
+            // 
             lblStart.AutoSize = true;
             lblStart.Font = new Font("Segoe UI", 9.5F);
             lblStart.ForeColor = Color.FromArgb(244, 244, 248);
-            lblStart.Location = new Point(12, 508);
+            lblStart.Location = new Point(20, 370);
             lblStart.Name = "lblStart";
             lblStart.Size = new Size(92, 25);
             lblStart.TabIndex = 18;
             lblStart.Text = "Start date";
+            // 
+            // dtpStart
+            // 
             dtpStart.CalendarForeColor = Color.FromArgb(244, 244, 248);
             dtpStart.CalendarMonthBackground = Color.FromArgb(46, 47, 60);
             dtpStart.CalendarTitleBackColor = Color.FromArgb(255, 106, 0);
@@ -253,10 +322,13 @@ namespace FitZoneGym.Forms
             dtpStart.CalendarTrailingForeColor = Color.FromArgb(152, 155, 172);
             dtpStart.Font = new Font("Segoe UI", 9.5F);
             dtpStart.Format = DateTimePickerFormat.Short;
-            dtpStart.Location = new Point(12, 477);
+            dtpStart.Location = new Point(191, 367);
             dtpStart.Name = "dtpStart";
             dtpStart.Size = new Size(160, 33);
             dtpStart.TabIndex = 19;
+            // 
+            // btnSave
+            // 
             btnSave.BackColor = Color.FromArgb(255, 106, 0);
             btnSave.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
             btnSave.FlatAppearance.BorderSize = 0;
@@ -274,6 +346,9 @@ namespace FitZoneGym.Forms
             btnSave.Text = "Save";
             btnSave.UseVisualStyleBackColor = false;
             btnSave.Click += btnSave_Click;
+            // 
+            // btnCancel
+            // 
             btnCancel.BackColor = Color.FromArgb(46, 47, 60);
             btnCancel.DialogResult = DialogResult.Cancel;
             btnCancel.FlatAppearance.BorderColor = Color.FromArgb(58, 60, 76);
@@ -289,6 +364,9 @@ namespace FitZoneGym.Forms
             btnCancel.TabIndex = 21;
             btnCancel.Text = "Cancel";
             btnCancel.UseVisualStyleBackColor = false;
+            // 
+            // MemberEditForm
+            // 
             AcceptButton = btnSave;
             AutoScaleDimensions = new SizeF(144F, 144F);
             AutoScaleMode = AutoScaleMode.Dpi;

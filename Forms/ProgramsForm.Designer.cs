@@ -34,6 +34,8 @@ namespace FitZoneGym.Forms
             layoutEnroll = new TableLayoutPanel();
             dgvEnroll = new FitZoneGym.Controls.ThemedGrid();
             footerEnroll = new Panel();
+            label1 = new Label();
+            cboProgramFilter = new ComboBox();
             lblShow = new Label();
             cboStatus = new ComboBox();
             btnEnroll = new FitZoneGym.Controls.ThemedButton();
@@ -86,15 +88,15 @@ namespace FitZoneGym.Forms
             // contentPanel
             // 
             contentPanel.Controls.Add(tabs);
-            contentPanel.Size = new Size(1030, 636);
+            contentPanel.Size = new Size(1244, 636);
             // 
             // headerPanel
             // 
-            headerPanel.Size = new Size(1030, 56);
+            headerPanel.Size = new Size(1244, 56);
             // 
             // titleLabel
             // 
-            titleLabel.Size = new Size(994, 48);
+            titleLabel.Size = new Size(1208, 48);
             titleLabel.Text = "Programs and Coaching";
             // 
             // tabs
@@ -110,7 +112,7 @@ namespace FitZoneGym.Forms
             tabs.Name = "tabs";
             tabs.Padding = new Point(14, 6);
             tabs.SelectedIndex = 0;
-            tabs.Size = new Size(998, 604);
+            tabs.Size = new Size(1212, 604);
             tabs.SizeMode = TabSizeMode.Fixed;
             tabs.TabIndex = 32;
             // 
@@ -121,7 +123,7 @@ namespace FitZoneGym.Forms
             pageEnroll.Location = new Point(4, 42);
             pageEnroll.Name = "pageEnroll";
             pageEnroll.Padding = new Padding(0, 10, 0, 0);
-            pageEnroll.Size = new Size(990, 558);
+            pageEnroll.Size = new Size(1204, 558);
             pageEnroll.TabIndex = 7;
             pageEnroll.Text = "Enrollments";
             // 
@@ -138,7 +140,7 @@ namespace FitZoneGym.Forms
             layoutEnroll.RowCount = 2;
             layoutEnroll.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             layoutEnroll.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
-            layoutEnroll.Size = new Size(990, 548);
+            layoutEnroll.Size = new Size(1204, 548);
             layoutEnroll.TabIndex = 8;
             // 
             // dgvEnroll
@@ -186,13 +188,16 @@ namespace FitZoneGym.Forms
             dgvEnroll.RowHeadersVisible = false;
             dgvEnroll.RowHeadersWidth = 62;
             dgvEnroll.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvEnroll.Size = new Size(984, 492);
+            dgvEnroll.Size = new Size(1198, 492);
             dgvEnroll.TabIndex = 6;
+            dgvEnroll.CellContentClick += dgvEnroll_CellContentClick;
             dgvEnroll.CellDoubleClick += dgvEnroll_CellDoubleClick;
             // 
             // footerEnroll
             // 
             footerEnroll.BackColor = Color.FromArgb(24, 25, 33);
+            footerEnroll.Controls.Add(label1);
+            footerEnroll.Controls.Add(cboProgramFilter);
             footerEnroll.Controls.Add(lblShow);
             footerEnroll.Controls.Add(cboStatus);
             footerEnroll.Controls.Add(btnEnroll);
@@ -202,15 +207,40 @@ namespace FitZoneGym.Forms
             footerEnroll.Dock = DockStyle.Fill;
             footerEnroll.Location = new Point(3, 501);
             footerEnroll.Name = "footerEnroll";
-            footerEnroll.Size = new Size(984, 44);
+            footerEnroll.Size = new Size(1198, 44);
             footerEnroll.TabIndex = 9;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 9.5F);
+            label1.ForeColor = Color.FromArgb(244, 244, 248);
+            label1.Location = new Point(984, 11);
+            label1.Name = "label1";
+            label1.Size = new Size(54, 25);
+            label1.TabIndex = 6;
+            label1.Text = "Filter";
+            // 
+            // cboProgramFilter
+            // 
+            cboProgramFilter.BackColor = Color.FromArgb(46, 47, 60);
+            cboProgramFilter.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboProgramFilter.FlatStyle = FlatStyle.Flat;
+            cboProgramFilter.Font = new Font("Segoe UI", 9.5F);
+            cboProgramFilter.ForeColor = Color.FromArgb(244, 244, 248);
+            cboProgramFilter.Items.AddRange(new object[] { "Boxing Basics", "Muscle Gain Program", "Weight Loss Program" });
+            cboProgramFilter.Location = new Point(1045, 6);
+            cboProgramFilter.Name = "cboProgramFilter";
+            cboProgramFilter.Size = new Size(150, 33);
+            cboProgramFilter.TabIndex = 7;
+            cboProgramFilter.SelectedIndexChanged += cboProgramFilter_SelectedIndexChanged;
             // 
             // lblShow
             // 
             lblShow.AutoSize = true;
             lblShow.Font = new Font("Segoe UI", 9.5F);
             lblShow.ForeColor = Color.FromArgb(244, 244, 248);
-            lblShow.Location = new Point(0, 16);
+            lblShow.Location = new Point(3, 13);
             lblShow.Name = "lblShow";
             lblShow.Size = new Size(58, 25);
             lblShow.TabIndex = 0;
@@ -224,7 +254,7 @@ namespace FitZoneGym.Forms
             cboStatus.Font = new Font("Segoe UI", 9.5F);
             cboStatus.ForeColor = Color.FromArgb(244, 244, 248);
             cboStatus.Items.AddRange(new object[] { "All", "Active", "Completed", "Cancelled" });
-            cboStatus.Location = new Point(50, 8);
+            cboStatus.Location = new Point(64, 8);
             cboStatus.Name = "cboStatus";
             cboStatus.Size = new Size(150, 33);
             cboStatus.TabIndex = 1;
@@ -241,10 +271,10 @@ namespace FitZoneGym.Forms
             btnEnroll.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnEnroll.ForeColor = Color.White;
             btnEnroll.Kind = FitZoneGym.Controls.ButtonKind.Primary;
-            btnEnroll.Location = new Point(220, 8);
+            btnEnroll.Location = new Point(218, 6);
             btnEnroll.Margin = new Padding(0, 0, 8, 0);
             btnEnroll.Name = "btnEnroll";
-            btnEnroll.Size = new Size(160, 34);
+            btnEnroll.Size = new Size(221, 34);
             btnEnroll.TabIndex = 2;
             btnEnroll.Text = "+ Enroll Member";
             btnEnroll.UseVisualStyleBackColor = false;
@@ -259,10 +289,10 @@ namespace FitZoneGym.Forms
             btnAttendance.FlatStyle = FlatStyle.Flat;
             btnAttendance.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnAttendance.ForeColor = Color.FromArgb(244, 244, 248);
-            btnAttendance.Location = new Point(390, 8);
+            btnAttendance.Location = new Point(447, 6);
             btnAttendance.Margin = new Padding(0, 0, 8, 0);
             btnAttendance.Name = "btnAttendance";
-            btnAttendance.Size = new Size(120, 34);
+            btnAttendance.Size = new Size(140, 34);
             btnAttendance.TabIndex = 3;
             btnAttendance.Text = "Attendance";
             btnAttendance.UseVisualStyleBackColor = false;
@@ -279,7 +309,7 @@ namespace FitZoneGym.Forms
             btnComplete.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnComplete.ForeColor = Color.White;
             btnComplete.Kind = FitZoneGym.Controls.ButtonKind.Success;
-            btnComplete.Location = new Point(520, 8);
+            btnComplete.Location = new Point(595, 6);
             btnComplete.Margin = new Padding(0, 0, 8, 0);
             btnComplete.Name = "btnComplete";
             btnComplete.Size = new Size(177, 34);
@@ -299,7 +329,7 @@ namespace FitZoneGym.Forms
             btnCancelEnroll.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCancelEnroll.ForeColor = Color.White;
             btnCancelEnroll.Kind = FitZoneGym.Controls.ButtonKind.Danger;
-            btnCancelEnroll.Location = new Point(718, 8);
+            btnCancelEnroll.Location = new Point(790, 8);
             btnCancelEnroll.Margin = new Padding(0, 0, 8, 0);
             btnCancelEnroll.Name = "btnCancelEnroll";
             btnCancelEnroll.Size = new Size(186, 34);
@@ -315,7 +345,7 @@ namespace FitZoneGym.Forms
             pagePrograms.Location = new Point(4, 42);
             pagePrograms.Name = "pagePrograms";
             pagePrograms.Padding = new Padding(0, 10, 0, 0);
-            pagePrograms.Size = new Size(990, 558);
+            pagePrograms.Size = new Size(1204, 558);
             pagePrograms.TabIndex = 15;
             pagePrograms.Text = "Programs";
             // 
@@ -332,7 +362,7 @@ namespace FitZoneGym.Forms
             layoutPrograms.RowCount = 2;
             layoutPrograms.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             layoutPrograms.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
-            layoutPrograms.Size = new Size(990, 548);
+            layoutPrograms.Size = new Size(1204, 548);
             layoutPrograms.TabIndex = 16;
             // 
             // dgvPrograms
@@ -380,7 +410,7 @@ namespace FitZoneGym.Forms
             dgvPrograms.RowHeadersVisible = false;
             dgvPrograms.RowHeadersWidth = 62;
             dgvPrograms.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvPrograms.Size = new Size(984, 492);
+            dgvPrograms.Size = new Size(1198, 492);
             dgvPrograms.TabIndex = 14;
             dgvPrograms.CellDoubleClick += dgvPrograms_CellDoubleClick;
             dgvPrograms.SelectionChanged += dgvPrograms_SelectionChanged;
@@ -395,7 +425,7 @@ namespace FitZoneGym.Forms
             footerPrograms.Dock = DockStyle.Fill;
             footerPrograms.Location = new Point(3, 501);
             footerPrograms.Name = "footerPrograms";
-            footerPrograms.Size = new Size(984, 44);
+            footerPrograms.Size = new Size(1198, 44);
             footerPrograms.TabIndex = 17;
             // 
             // btnProgAdd
@@ -481,7 +511,7 @@ namespace FitZoneGym.Forms
             pageSchedules.Location = new Point(4, 42);
             pageSchedules.Name = "pageSchedules";
             pageSchedules.Padding = new Padding(0, 10, 0, 0);
-            pageSchedules.Size = new Size(990, 558);
+            pageSchedules.Size = new Size(1204, 558);
             pageSchedules.TabIndex = 22;
             pageSchedules.Text = "Schedules";
             // 
@@ -498,7 +528,7 @@ namespace FitZoneGym.Forms
             layoutSchedules.RowCount = 2;
             layoutSchedules.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             layoutSchedules.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
-            layoutSchedules.Size = new Size(990, 548);
+            layoutSchedules.Size = new Size(1204, 548);
             layoutSchedules.TabIndex = 23;
             // 
             // dgvSchedules
@@ -546,7 +576,7 @@ namespace FitZoneGym.Forms
             dgvSchedules.RowHeadersVisible = false;
             dgvSchedules.RowHeadersWidth = 62;
             dgvSchedules.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvSchedules.Size = new Size(984, 492);
+            dgvSchedules.Size = new Size(1198, 492);
             dgvSchedules.TabIndex = 21;
             dgvSchedules.CellDoubleClick += dgvSchedules_CellDoubleClick;
             // 
@@ -559,7 +589,7 @@ namespace FitZoneGym.Forms
             footerSchedules.Dock = DockStyle.Fill;
             footerSchedules.Location = new Point(3, 501);
             footerSchedules.Name = "footerSchedules";
-            footerSchedules.Size = new Size(984, 44);
+            footerSchedules.Size = new Size(1198, 44);
             footerSchedules.TabIndex = 24;
             // 
             // btnSchedAdd
@@ -627,7 +657,7 @@ namespace FitZoneGym.Forms
             pageCoaches.Location = new Point(4, 42);
             pageCoaches.Name = "pageCoaches";
             pageCoaches.Padding = new Padding(0, 10, 0, 0);
-            pageCoaches.Size = new Size(990, 558);
+            pageCoaches.Size = new Size(1204, 558);
             pageCoaches.TabIndex = 29;
             pageCoaches.Text = "Coaches";
             // 
@@ -644,7 +674,7 @@ namespace FitZoneGym.Forms
             layoutCoaches.RowCount = 2;
             layoutCoaches.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             layoutCoaches.RowStyles.Add(new RowStyle(SizeType.Absolute, 50F));
-            layoutCoaches.Size = new Size(990, 548);
+            layoutCoaches.Size = new Size(1204, 548);
             layoutCoaches.TabIndex = 30;
             // 
             // dgvCoaches
@@ -692,7 +722,7 @@ namespace FitZoneGym.Forms
             dgvCoaches.RowHeadersVisible = false;
             dgvCoaches.RowHeadersWidth = 62;
             dgvCoaches.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvCoaches.Size = new Size(984, 492);
+            dgvCoaches.Size = new Size(1198, 492);
             dgvCoaches.TabIndex = 28;
             dgvCoaches.CellDoubleClick += dgvCoaches_CellDoubleClick;
             dgvCoaches.SelectionChanged += dgvCoaches_SelectionChanged;
@@ -706,7 +736,7 @@ namespace FitZoneGym.Forms
             footerCoaches.Dock = DockStyle.Fill;
             footerCoaches.Location = new Point(3, 501);
             footerCoaches.Name = "footerCoaches";
-            footerCoaches.Size = new Size(984, 44);
+            footerCoaches.Size = new Size(1198, 44);
             footerCoaches.TabIndex = 31;
             // 
             // btnCoachAdd
@@ -768,7 +798,7 @@ namespace FitZoneGym.Forms
             // ProgramsForm
             // 
             AutoScaleDimensions = new SizeF(144F, 144F);
-            ClientSize = new Size(1280, 760);
+            ClientSize = new Size(1494, 760);
             Name = "ProgramsForm";
             PageTitle = "Programs and Coaching";
             Text = "GYMORA - Programs and Coaching";
@@ -831,5 +861,7 @@ namespace FitZoneGym.Forms
         private FitZoneGym.Controls.ThemedButton btnCoachAdd;
         private FitZoneGym.Controls.ThemedButton btnCoachEdit;
         private FitZoneGym.Controls.ThemedButton btnCoachToggle;
+        private Label label1;
+        private ComboBox cboProgramFilter;
     }
 }

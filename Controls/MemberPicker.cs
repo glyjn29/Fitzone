@@ -22,7 +22,15 @@ namespace FitZoneGym.Controls
             Controls.Add(Ui.Primary("Search", (s, e) => Search(), 90));
             Controls.Add(_results);
         }
-
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == Keys.Enter && _text.Focused)
+            {
+                Search();
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
         public string SelectedMemberId => _results.SelectedIndex < 0 || _results.SelectedIndex >= _table.Rows.Count
             ? null : Db.S(_table.Rows[_results.SelectedIndex]["MemberID"]);
 

@@ -97,9 +97,9 @@ namespace FitZoneGym.Forms
             cboSchedule.FlatStyle = FlatStyle.Flat;
             cboSchedule.Font = new Font("Segoe UI", 9.5F);
             cboSchedule.ForeColor = Color.FromArgb(244, 244, 248);
-            cboSchedule.Location = new Point(160, 98);
+            cboSchedule.Location = new Point(195, 98);
             cboSchedule.Name = "cboSchedule";
-            cboSchedule.Size = new Size(560, 33);
+            cboSchedule.Size = new Size(525, 33);
             cboSchedule.TabIndex = 6;
             cboSchedule.SelectedIndexChanged += cboSchedule_SelectedIndexChanged;
             // 
@@ -159,7 +159,7 @@ namespace FitZoneGym.Forms
             lblSummary.ForeColor = Color.FromArgb(152, 155, 172);
             lblSummary.Location = new Point(160, 222);
             lblSummary.Name = "lblSummary";
-            lblSummary.Size = new Size(720, 70);
+            lblSummary.Size = new Size(720, 40);
             lblSummary.TabIndex = 0;
             lblSummary.Text = "Runs Jan 1, 2026 to Feb 26, 2026   |   Fee 0.00   |   Discount 0.00   |   Total 0.00";
             // 
@@ -174,7 +174,7 @@ namespace FitZoneGym.Forms
             btnEnroll.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnEnroll.ForeColor = Color.White;
             btnEnroll.Kind = FitZoneGym.Controls.ButtonKind.Primary;
-            btnEnroll.Location = new Point(650, 304);
+            btnEnroll.Location = new Point(644, 277);
             btnEnroll.Margin = new Padding(0, 0, 8, 0);
             btnEnroll.Name = "btnEnroll";
             btnEnroll.Size = new Size(110, 34);
@@ -193,7 +193,7 @@ namespace FitZoneGym.Forms
             btnCancel.FlatStyle = FlatStyle.Flat;
             btnCancel.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             btnCancel.ForeColor = Color.FromArgb(244, 244, 248);
-            btnCancel.Location = new Point(770, 304);
+            btnCancel.Location = new Point(764, 277);
             btnCancel.Margin = new Padding(0, 0, 8, 0);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(110, 34);
@@ -208,7 +208,7 @@ namespace FitZoneGym.Forms
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(24, 25, 33);
             CancelButton = btnCancel;
-            ClientSize = new Size(900, 358);
+            ClientSize = new Size(900, 329);
             Controls.Add(lblMember);
             Controls.Add(memberPicker);
             Controls.Add(lblProgram);

@@ -28,7 +28,7 @@ namespace FitZoneGym.Forms
             set
             {
                 titleLabel.Text = value;
-                Text = "FITZONE GYM - " + value;
+                Text = "GYMORA - " + value;
                 headerPanel.Invalidate();
             }
         }
@@ -129,6 +129,11 @@ namespace FitZoneGym.Forms
         private void logoutButton_Click(object sender, EventArgs e)
         {
             Nav.Logout(this);
+        }
+
+        private void contentPanel_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

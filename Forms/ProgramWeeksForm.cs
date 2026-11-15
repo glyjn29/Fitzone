@@ -19,6 +19,12 @@ namespace FitZoneGym.Forms
             btnAdd.Enabled = canManage;
             btnEdit.Enabled = canManage;
             btnDelete.Enabled = canManage;
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            if (Ui.IsDesignTime) return;
             LoadWeeks();
         }
 
@@ -28,9 +34,9 @@ namespace FitZoneGym.Forms
             {
                 Ui.Bind(dgvWeeks, ProgramService.Weeks(_programId), new[] { "ProgramPlanID", "ProgramID" });
                 dgvWeeks.Columns["WeekNo"].HeaderText = "Week";
-                dgvWeeks.Columns["WeekNo"].Width = 70;
-                dgvWeeks.Columns["Title"].Width = 200;
-                dgvWeeks.Columns["Details"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                dgvWeeks.Columns["WeekNo"].FillWeight = 15;
+                dgvWeeks.Columns["Title"].FillWeight = 40;
+                dgvWeeks.Columns["Details"].FillWeight = 100;
             });
         }
 

@@ -27,6 +27,12 @@ namespace FitZoneGym.Forms
             txtNotes.Visible = canEdit;
             btnRecord.Enabled = canEdit;
             btnRemove.Enabled = canEdit;
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            if (Ui.IsDesignTime) return;
             LoadData();
         }
 
@@ -39,7 +45,9 @@ namespace FitZoneGym.Forms
                 lblSummary.Text = "Present: " + present + "     Absent: " + (t.Rows.Count - present);
                 Ui.Bind(dgvAttendance, t, new[] { "AttendanceID" }, null, new[] { "SessionDate" });
                 dgvAttendance.Columns["SessionDate"].HeaderText = "Session date";
-                dgvAttendance.Columns["Notes"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+                dgvAttendance.Columns["Status"].FillWeight = 30;
+                dgvAttendance.Columns["Notes"].FillWeight = 100;
+                dgvAttendance.Columns["SessionDate"].FillWeight = 40;
             });
         }
 

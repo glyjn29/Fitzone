@@ -71,3 +71,4 @@ C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\Fit
 C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramsForm.resources
 C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramWeekEditForm.resources
 C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramWeeksForm.resources
+C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ScheduleEditForm.resources

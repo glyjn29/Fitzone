@@ -268,10 +268,21 @@ namespace FitZoneGym.Services
         public static void CompleteExpired() =>
             DbSession.X("UPDATE ProgramEnrollments SET Status = 'Completed' WHERE Status = 'Active' AND EndDate < @p0", DateTime.Today);
 
-        public static DataTable List(string status = null)
+        public static DataTable List(string status = null, int? programId = null)
         {
             CompleteExpired();
-            bool filter = !string.IsNullOrEmpty(status) && status != "All";
+            var where = new List<string>();
+            var args = new List<object>();
+            if (!string.IsNullOrEmpty(status) && status != "All")
+            {
+                where.Add("e.Status = @p" + args.Count);
+                args.Add(status);
+            }
+            if (programId.HasValue)
+            {
+                where.Add("e.ProgramID = @p" + args.Count);
+                args.Add(programId.Value);
+            }
             return DbSession.Q(@"SELECT e.EnrollmentID, e.MemberID, m.FullName AS MemberName, p.ProgramName, c.FullName AS CoachName,
                                         sc.[DayOfWeek] + ' ' + sc.StartTime + '-' + sc.EndTime AS Schedule,
                                         e.StartDate, e.EndDate, e.Status, i.InvoiceNo, i.Status AS InvoiceStatus,
@@ -282,8 +293,8 @@ namespace FitZoneGym.Services
                                  JOIN ProgramSchedules sc ON sc.ScheduleID = e.ScheduleID
                                  JOIN Coaches c ON c.CoachID = sc.CoachID
                                  LEFT JOIN Invoices i ON i.InvoiceID = e.InvoiceID " +
-                               (filter ? "WHERE e.Status = @p0 " : "") + "ORDER BY e.EnrollmentID DESC",
-                               filter ? new object[] { status } : new object[0]);
+                               (where.Count > 0 ? "WHERE " + string.Join(" AND ", where) + " " : "") +
+                               "ORDER BY e.EnrollmentID DESC", args.ToArray());
         }
 
         public static DataTable OpenSchedules(int programId) =>

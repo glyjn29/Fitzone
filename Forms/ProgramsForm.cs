@@ -8,7 +8,7 @@ namespace FitZoneGym.Forms
     {
         private bool _canManage;
         private bool _canEnroll;
-        private bool _loaded;
+        private bool _loaded; private bool _binding;
 
         protected override string NavKey { get { return "programs"; } }
 
@@ -34,6 +34,7 @@ namespace FitZoneGym.Forms
             btnCoachEdit.Enabled = _canManage;
             btnCoachToggle.Enabled = _canManage;
         }
+        
 
         protected override void OnLoad(EventArgs e)
         {
@@ -59,12 +60,31 @@ namespace FitZoneGym.Forms
         {
             Ui.Run(() =>
             {
+                LoadProgramFilter();
                 LoadEnrollments();
                 LoadPrograms();
                 LoadSchedules();
                 LoadCoaches();
                 UpdateToggleTexts();
+                
             });
+        }
+        private void LoadProgramFilter()
+        {
+            var t = new DataTable();
+            t.Columns.Add("ProgramID", typeof(int));
+            t.Columns.Add("ProgramName", typeof(string));
+            t.Rows.Add(0, "All programs");
+            foreach (DataRow r in ProgramService.List(false).Rows)
+                t.Rows.Add(Db.I(r["ProgramID"]), Db.S(r["ProgramName"]));
+
+            int previous = cboProgramFilter.SelectedValue is int id ? id : 0;
+            _binding = true;
+            cboProgramFilter.DisplayMember = "ProgramName";
+            cboProgramFilter.ValueMember = "ProgramID";
+            cboProgramFilter.DataSource = t;
+            cboProgramFilter.SelectedValue = previous;
+            _binding = false;
         }
 
         private void UpdateToggleTexts()
@@ -74,11 +94,36 @@ namespace FitZoneGym.Forms
             if (dgvCoaches.CurrentRow != null)
                 btnCoachToggle.Text = CellText(dgvCoaches, "Status") == "Active" ? "Deactivate" : "Activate";
         }
+        private static void FitColumns(DataGridView g)
+        {
+            g.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            var headerFont = g.ColumnHeadersDefaultCellStyle.Font ?? g.Font;
+            var cellFont = g.DefaultCellStyle.Font ?? g.Font;
+
+            foreach (DataGridViewColumn c in g.Columns)
+            {
+                if (!c.Visible) continue;
+
+                int width = TextRenderer.MeasureText(c.HeaderText, headerFont).Width + 36;
+
+                int rows = Math.Min(g.Rows.Count, 100);
+                for (int i = 0; i < rows; i++)
+                {
+                    string text = Convert.ToString(g.Rows[i].Cells[c.Index].FormattedValue);
+                    width = Math.Max(width, TextRenderer.MeasureText(text, cellFont).Width + 24);
+                }
+
+                c.MinimumWidth = width;
+                c.FillWeight = width;
+            }
+        }
 
         private void LoadEnrollments()
         {
-            var t = EnrollmentService.List(Convert.ToString(cboStatus.SelectedItem));
+            int programId = cboProgramFilter.SelectedValue is int id ? id : 0;
+            var t = EnrollmentService.List(Convert.ToString(cboStatus.SelectedItem), programId == 0 ? (int?)null : programId);
             Ui.Bind(dgvEnroll, t, new[] { "EnrollmentID" }, null, new[] { "StartDate", "EndDate" });
+
             Header(dgvEnroll, "MemberID", "Member ID");
             Header(dgvEnroll, "MemberName", "Member");
             Header(dgvEnroll, "ProgramName", "Program");
@@ -88,6 +133,13 @@ namespace FitZoneGym.Forms
             Header(dgvEnroll, "InvoiceNo", "Invoice");
             Header(dgvEnroll, "InvoiceStatus", "Invoice status");
             Header(dgvEnroll, "Attended", "Sessions attended");
+
+            FitColumns(dgvEnroll);
+        }
+
+        private static void Weight(DataGridView g, string column, float weight)
+        {
+            if (g.Columns.Contains(column)) g.Columns[column].FillWeight = weight;
         }
 
         private void LoadPrograms()
@@ -271,6 +323,16 @@ namespace FitZoneGym.Forms
             if (id == null) { Ui.Info("Select a coach first."); return; }
             bool makeActive = CellText(dgvCoaches, "Status") != "Active";
             if (Ui.Run(() => CoachService.SetActive(id.Value, makeActive))) ReloadAll();
+        }
+
+        private void dgvEnroll_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void cboProgramFilter_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_loaded && !_binding) Ui.Run(LoadEnrollments);
         }
     }
 }

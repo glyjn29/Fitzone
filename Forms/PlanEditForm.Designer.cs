@@ -27,109 +27,152 @@ namespace FitZoneGym.Forms
             txtDesc = new TextBox();
             btnSave = new FitZoneGym.Controls.ThemedButton();
             btnCancel = new FitZoneGym.Controls.ThemedButton();
+            ((System.ComponentModel.ISupportInitialize)numMonths).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numFee).BeginInit();
             SuspendLayout();
-            lblName.ForeColor = Color.FromArgb(244, 244, 248);
-            lblName.Name = "lblName";
+            // 
+            // lblName
+            // 
             lblName.AutoSize = true;
-            lblName.Text = "Plan name *";
             lblName.Font = new Font("Segoe UI", 9.5F);
+            lblName.ForeColor = Color.FromArgb(244, 244, 248);
             lblName.Location = new Point(20, 22);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(114, 25);
             lblName.TabIndex = 0;
+            lblName.Text = "Plan name *";
+            // 
+            // txtName
+            // 
             txtName.BackColor = Color.FromArgb(46, 47, 60);
-            txtName.ForeColor = Color.FromArgb(244, 244, 248);
-            txtName.Name = "txtName";
             txtName.BorderStyle = BorderStyle.FixedSingle;
             txtName.Font = new Font("Segoe UI", 9.5F);
-            txtName.Size = new Size(280, 25);
+            txtName.ForeColor = Color.FromArgb(244, 244, 248);
             txtName.Location = new Point(160, 18);
+            txtName.Name = "txtName";
+            txtName.Size = new Size(280, 33);
             txtName.TabIndex = 1;
-            lblMonths.ForeColor = Color.FromArgb(244, 244, 248);
-            lblMonths.Name = "lblMonths";
+            // 
+            // lblMonths
+            // 
             lblMonths.AutoSize = true;
-            lblMonths.Text = "Duration (months) *";
             lblMonths.Font = new Font("Segoe UI", 9.5F);
+            lblMonths.ForeColor = Color.FromArgb(244, 244, 248);
             lblMonths.Location = new Point(20, 62);
+            lblMonths.Name = "lblMonths";
+            lblMonths.Size = new Size(179, 25);
             lblMonths.TabIndex = 2;
-            numMonths.BorderStyle = BorderStyle.FixedSingle;
+            lblMonths.Text = "Duration (months) *";
+            // 
+            // numMonths
+            // 
             numMonths.BackColor = Color.FromArgb(46, 47, 60);
-            numMonths.ForeColor = Color.FromArgb(244, 244, 248);
-            numMonths.Name = "numMonths";
-            numMonths.Minimum = new decimal(new int[] {1, 0, 0, 0});
-            numMonths.Maximum = new decimal(new int[] {60, 0, 0, 0});
-            numMonths.Value = new decimal(new int[] {1, 0, 0, 0});
-            numMonths.DecimalPlaces = 0;
-            numMonths.ThousandsSeparator = true;
+            numMonths.BorderStyle = BorderStyle.FixedSingle;
             numMonths.Font = new Font("Segoe UI", 9.5F);
-            numMonths.Size = new Size(120, 25);
-            numMonths.Location = new Point(160, 58);
+            numMonths.ForeColor = Color.FromArgb(244, 244, 248);
+            numMonths.Location = new Point(200, 57);
+            numMonths.Maximum = new decimal(new int[] { 60, 0, 0, 0 });
+            numMonths.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numMonths.Name = "numMonths";
+            numMonths.Size = new Size(146, 33);
             numMonths.TabIndex = 3;
-            lblFee.ForeColor = Color.FromArgb(244, 244, 248);
-            lblFee.Name = "lblFee";
+            numMonths.ThousandsSeparator = true;
+            numMonths.Value = new decimal(new int[] { 1, 0, 0, 0 });
+            // 
+            // lblFee
+            // 
             lblFee.AutoSize = true;
-            lblFee.Text = "Fee *";
             lblFee.Font = new Font("Segoe UI", 9.5F);
+            lblFee.ForeColor = Color.FromArgb(244, 244, 248);
             lblFee.Location = new Point(20, 102);
+            lblFee.Name = "lblFee";
+            lblFee.Size = new Size(54, 25);
             lblFee.TabIndex = 4;
-            numFee.BorderStyle = BorderStyle.FixedSingle;
+            lblFee.Text = "Fee *";
+            // 
+            // numFee
+            // 
             numFee.BackColor = Color.FromArgb(46, 47, 60);
-            numFee.ForeColor = Color.FromArgb(244, 244, 248);
-            numFee.Name = "numFee";
-            numFee.Minimum = new decimal(new int[] {0, 0, 0, 0});
-            numFee.Maximum = new decimal(new int[] {1000000, 0, 0, 0});
-            numFee.Value = new decimal(new int[] {0, 0, 0, 0});
+            numFee.BorderStyle = BorderStyle.FixedSingle;
             numFee.DecimalPlaces = 2;
-            numFee.ThousandsSeparator = true;
             numFee.Font = new Font("Segoe UI", 9.5F);
-            numFee.Size = new Size(160, 25);
+            numFee.ForeColor = Color.FromArgb(244, 244, 248);
             numFee.Location = new Point(160, 98);
+            numFee.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            numFee.Name = "numFee";
+            numFee.Size = new Size(160, 33);
             numFee.TabIndex = 5;
-            lblDesc.ForeColor = Color.FromArgb(244, 244, 248);
-            lblDesc.Name = "lblDesc";
+            numFee.ThousandsSeparator = true;
+            // 
+            // lblDesc
+            // 
             lblDesc.AutoSize = true;
-            lblDesc.Text = "Description";
             lblDesc.Font = new Font("Segoe UI", 9.5F);
+            lblDesc.ForeColor = Color.FromArgb(244, 244, 248);
             lblDesc.Location = new Point(20, 142);
+            lblDesc.Name = "lblDesc";
+            lblDesc.Size = new Size(108, 25);
             lblDesc.TabIndex = 6;
+            lblDesc.Text = "Description";
+            // 
+            // txtDesc
+            // 
             txtDesc.BackColor = Color.FromArgb(46, 47, 60);
-            txtDesc.ForeColor = Color.FromArgb(244, 244, 248);
-            txtDesc.Name = "txtDesc";
             txtDesc.BorderStyle = BorderStyle.FixedSingle;
             txtDesc.Font = new Font("Segoe UI", 9.5F);
-            txtDesc.Size = new Size(280, 60);
-            txtDesc.Multiline = true;
+            txtDesc.ForeColor = Color.FromArgb(244, 244, 248);
             txtDesc.Location = new Point(160, 138);
+            txtDesc.Multiline = true;
+            txtDesc.Name = "txtDesc";
+            txtDesc.Size = new Size(280, 60);
             txtDesc.TabIndex = 7;
-            btnSave.Kind = FitZoneGym.Controls.ButtonKind.Primary;
-            btnSave.Name = "btnSave";
-            btnSave.Text = "Save";
-            btnSave.Size = new Size(110, 34);
+            // 
+            // btnSave
+            // 
+            btnSave.BackColor = Color.FromArgb(255, 106, 0);
+            btnSave.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
+            btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 106, 0);
+            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 136, 56);
+            btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnSave.Margin = new Padding(0, 0, 8, 0);
+            btnSave.ForeColor = Color.White;
+            btnSave.Kind = FitZoneGym.Controls.ButtonKind.Primary;
             btnSave.Location = new Point(220, 216);
+            btnSave.Margin = new Padding(0, 0, 8, 0);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(110, 34);
             btnSave.TabIndex = 8;
-            btnSave.Click += new System.EventHandler(btnSave_Click);
-            btnCancel.Kind = FitZoneGym.Controls.ButtonKind.Secondary;
-            btnCancel.Name = "btnCancel";
-            btnCancel.Text = "Cancel";
-            btnCancel.Size = new Size(110, 34);
-            btnCancel.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnCancel.Margin = new Padding(0, 0, 8, 0);
-            btnCancel.Location = new Point(340, 216);
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = false;
+            btnSave.Click += btnSave_Click;
+            // 
+            // btnCancel
+            // 
+            btnCancel.BackColor = Color.FromArgb(46, 47, 60);
             btnCancel.DialogResult = DialogResult.Cancel;
+            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(58, 60, 76);
+            btnCancel.FlatAppearance.MouseDownBackColor = Color.FromArgb(46, 47, 60);
+            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(46, 47, 60);
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnCancel.ForeColor = Color.FromArgb(244, 244, 248);
+            btnCancel.Location = new Point(340, 216);
+            btnCancel.Margin = new Padding(0, 0, 8, 0);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(110, 34);
             btnCancel.TabIndex = 9;
-            BackColor = Color.FromArgb(24, 25, 33);
-            ForeColor = Color.FromArgb(244, 244, 248);
-            AutoScaleDimensions = new SizeF(96F, 96F);
-            AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(460, 270);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
-            MinimizeBox = false;
-            StartPosition = FormStartPosition.CenterParent;
-            Font = new Font("Segoe UI", 9.5F);
-            Text = "Add Plan";
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            // 
+            // PlanEditForm
+            // 
             AcceptButton = btnSave;
+            AutoScaleDimensions = new SizeF(144F, 144F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.FromArgb(24, 25, 33);
             CancelButton = btnCancel;
+            ClientSize = new Size(460, 270);
             Controls.Add(lblName);
             Controls.Add(txtName);
             Controls.Add(lblMonths);
@@ -140,6 +183,16 @@ namespace FitZoneGym.Forms
             Controls.Add(txtDesc);
             Controls.Add(btnSave);
             Controls.Add(btnCancel);
+            Font = new Font("Segoe UI", 9.5F);
+            ForeColor = Color.FromArgb(244, 244, 248);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "PlanEditForm";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Add Plan";
+            ((System.ComponentModel.ISupportInitialize)numMonths).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numFee).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }

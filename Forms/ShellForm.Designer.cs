@@ -30,10 +30,12 @@ namespace FitZoneGym.Forms
             logoLabel = new Label();
             rightPanel.SuspendLayout();
             headerPanel.SuspendLayout();
-            actionsFlow.SuspendLayout();
             userStrip.SuspendLayout();
             sidebarPanel.SuspendLayout();
             SuspendLayout();
+            // 
+            // rightPanel
+            // 
             rightPanel.Controls.Add(contentPanel);
             rightPanel.Controls.Add(headerPanel);
             rightPanel.Controls.Add(userStrip);
@@ -42,14 +44,21 @@ namespace FitZoneGym.Forms
             rightPanel.Name = "rightPanel";
             rightPanel.Size = new Size(1030, 760);
             rightPanel.TabIndex = 0;
+            // 
+            // contentPanel
+            // 
             contentPanel.BackColor = Color.FromArgb(24, 25, 33);
             contentPanel.Dock = DockStyle.Fill;
             contentPanel.ForeColor = Color.FromArgb(244, 244, 248);
             contentPanel.Location = new Point(0, 124);
             contentPanel.Name = "contentPanel";
             contentPanel.Padding = new Padding(16);
-            contentPanel.Size = new Size(1050, 670);
+            contentPanel.Size = new Size(1030, 636);
             contentPanel.TabIndex = 0;
+            contentPanel.Paint += contentPanel_Paint;
+            // 
+            // headerPanel
+            // 
             headerPanel.BackColor = Color.Transparent;
             headerPanel.Controls.Add(titleLabel);
             headerPanel.Controls.Add(actionsFlow);
@@ -57,25 +66,36 @@ namespace FitZoneGym.Forms
             headerPanel.Location = new Point(0, 68);
             headerPanel.Name = "headerPanel";
             headerPanel.Padding = new Padding(18, 4, 18, 4);
-            headerPanel.Size = new Size(1050, 56);
+            headerPanel.Size = new Size(1030, 56);
             headerPanel.TabIndex = 1;
+            // 
+            // titleLabel
+            // 
             titleLabel.Dock = DockStyle.Fill;
             titleLabel.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
             titleLabel.ForeColor = Color.FromArgb(244, 244, 248);
             titleLabel.Location = new Point(18, 4);
             titleLabel.Name = "titleLabel";
+            titleLabel.Size = new Size(994, 48);
             titleLabel.TabIndex = 0;
             titleLabel.Text = "Title";
             titleLabel.TextAlign = ContentAlignment.MiddleLeft;
+            // 
+            // actionsFlow
+            // 
             actionsFlow.AutoSize = true;
             actionsFlow.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             actionsFlow.BackColor = Color.Transparent;
             actionsFlow.Dock = DockStyle.Right;
-            actionsFlow.FlowDirection = FlowDirection.LeftToRight;
+            actionsFlow.Location = new Point(1012, 4);
             actionsFlow.Name = "actionsFlow";
             actionsFlow.Padding = new Padding(0, 6, 0, 0);
+            actionsFlow.Size = new Size(0, 48);
             actionsFlow.TabIndex = 1;
             actionsFlow.WrapContents = false;
+            // 
+            // userStrip
+            // 
             userStrip.BackColor = Color.FromArgb(24, 25, 33);
             userStrip.Controls.Add(whoLabel);
             userStrip.Dock = DockStyle.Top;
@@ -83,15 +103,21 @@ namespace FitZoneGym.Forms
             userStrip.Name = "userStrip";
             userStrip.Size = new Size(1030, 68);
             userStrip.TabIndex = 2;
+            // 
+            // whoLabel
+            // 
             whoLabel.Dock = DockStyle.Right;
             whoLabel.ForeColor = Color.White;
-            whoLabel.Visible = false;
-            whoLabel.Location = new Point(490, 0);
+            whoLabel.Location = new Point(470, 0);
             whoLabel.Name = "whoLabel";
             whoLabel.Padding = new Padding(0, 0, 14, 0);
             whoLabel.Size = new Size(560, 68);
             whoLabel.TabIndex = 0;
             whoLabel.TextAlign = ContentAlignment.MiddleRight;
+            whoLabel.Visible = false;
+            // 
+            // sidebarPanel
+            // 
             sidebarPanel.BackColor = Color.FromArgb(31, 32, 42);
             sidebarPanel.Controls.Add(navFlow);
             sidebarPanel.Controls.Add(logoutButton);
@@ -101,30 +127,44 @@ namespace FitZoneGym.Forms
             sidebarPanel.Name = "sidebarPanel";
             sidebarPanel.Size = new Size(250, 760);
             sidebarPanel.TabIndex = 1;
+            // 
+            // navFlow
+            // 
             navFlow.AutoScroll = true;
             navFlow.BackColor = Color.FromArgb(31, 32, 42);
             navFlow.Dock = DockStyle.Fill;
             navFlow.FlowDirection = FlowDirection.TopDown;
-            navFlow.Location = new Point(0, 64);
+            navFlow.Location = new Point(0, 84);
             navFlow.Name = "navFlow";
             navFlow.Padding = new Padding(0, 12, 0, 0);
-            navFlow.Size = new Size(250, 650);
+            navFlow.Size = new Size(250, 624);
             navFlow.TabIndex = 0;
             navFlow.WrapContents = false;
+            // 
+            // logoutButton
+            // 
+            logoutButton.Active = false;
             logoutButton.BackColor = Color.FromArgb(31, 32, 42);
             logoutButton.Cursor = Cursors.Hand;
+            logoutButton.Danger = false;
             logoutButton.Dock = DockStyle.Bottom;
             logoutButton.FlatStyle = FlatStyle.Flat;
             logoutButton.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             logoutButton.ForeColor = Color.White;
-            logoutButton.Location = new Point(0, 714);
+            logoutButton.Glyph = "";
+            logoutButton.Location = new Point(0, 708);
+            logoutButton.Margin = new Padding(0);
             logoutButton.Name = "logoutButton";
             logoutButton.Size = new Size(250, 52);
             logoutButton.TabIndex = 1;
+            logoutButton.TabStop = false;
             logoutButton.Text = "Log Out";
             logoutButton.TextAlign = ContentAlignment.MiddleLeft;
             logoutButton.UseVisualStyleBackColor = false;
             logoutButton.Click += logoutButton_Click;
+            // 
+            // logoLabel
+            // 
             logoLabel.BackColor = Color.FromArgb(31, 32, 42);
             logoLabel.Dock = DockStyle.Top;
             logoLabel.Font = new Font("Segoe UI", 15F, FontStyle.Bold);
@@ -135,6 +175,9 @@ namespace FitZoneGym.Forms
             logoLabel.TabIndex = 2;
             logoLabel.Text = "GYMORA";
             logoLabel.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // ShellForm
+            // 
             AutoScaleDimensions = new SizeF(144F, 144F);
             AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = Color.FromArgb(24, 25, 33);
@@ -148,8 +191,6 @@ namespace FitZoneGym.Forms
             rightPanel.ResumeLayout(false);
             headerPanel.ResumeLayout(false);
             headerPanel.PerformLayout();
-            actionsFlow.ResumeLayout(false);
-            actionsFlow.PerformLayout();
             userStrip.ResumeLayout(false);
             sidebarPanel.ResumeLayout(false);
             ResumeLayout(false);

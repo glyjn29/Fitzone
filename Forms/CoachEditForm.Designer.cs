@@ -28,97 +28,141 @@ namespace FitZoneGym.Forms
             btnSave = new FitZoneGym.Controls.ThemedButton();
             btnCancel = new FitZoneGym.Controls.ThemedButton();
             SuspendLayout();
-            lblName.ForeColor = Color.FromArgb(244, 244, 248);
-            lblName.Name = "lblName";
+            // 
+            // lblName
+            // 
             lblName.AutoSize = true;
-            lblName.Text = "Full name *";
             lblName.Font = new Font("Segoe UI", 9.5F);
+            lblName.ForeColor = Color.FromArgb(244, 244, 248);
             lblName.Location = new Point(20, 22);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(107, 25);
             lblName.TabIndex = 0;
+            lblName.Text = "Full name *";
+            // 
+            // txtName
+            // 
             txtName.BackColor = Color.FromArgb(46, 47, 60);
-            txtName.ForeColor = Color.FromArgb(244, 244, 248);
-            txtName.Name = "txtName";
             txtName.BorderStyle = BorderStyle.FixedSingle;
             txtName.Font = new Font("Segoe UI", 9.5F);
-            txtName.Size = new Size(280, 25);
+            txtName.ForeColor = Color.FromArgb(244, 244, 248);
             txtName.Location = new Point(160, 18);
+            txtName.Name = "txtName";
+            txtName.Size = new Size(280, 33);
             txtName.TabIndex = 1;
-            lblContact.ForeColor = Color.FromArgb(244, 244, 248);
-            lblContact.Name = "lblContact";
+            // 
+            // lblContact
+            // 
             lblContact.AutoSize = true;
-            lblContact.Text = "Contact number";
             lblContact.Font = new Font("Segoe UI", 9.5F);
+            lblContact.ForeColor = Color.FromArgb(244, 244, 248);
             lblContact.Location = new Point(20, 62);
+            lblContact.Name = "lblContact";
+            lblContact.Size = new Size(148, 25);
             lblContact.TabIndex = 2;
+            lblContact.Text = "Contact number";
+            // 
+            // txtContact
+            // 
             txtContact.BackColor = Color.FromArgb(46, 47, 60);
-            txtContact.ForeColor = Color.FromArgb(244, 244, 248);
-            txtContact.Name = "txtContact";
             txtContact.BorderStyle = BorderStyle.FixedSingle;
             txtContact.Font = new Font("Segoe UI", 9.5F);
-            txtContact.Size = new Size(280, 25);
-            txtContact.Location = new Point(160, 58);
+            txtContact.ForeColor = Color.FromArgb(244, 244, 248);
+            txtContact.Location = new Point(174, 58);
+            txtContact.Name = "txtContact";
+            txtContact.Size = new Size(266, 33);
             txtContact.TabIndex = 3;
-            lblEmail.ForeColor = Color.FromArgb(244, 244, 248);
-            lblEmail.Name = "lblEmail";
+            // 
+            // lblEmail
+            // 
             lblEmail.AutoSize = true;
-            lblEmail.Text = "Email";
             lblEmail.Font = new Font("Segoe UI", 9.5F);
+            lblEmail.ForeColor = Color.FromArgb(244, 244, 248);
             lblEmail.Location = new Point(20, 102);
+            lblEmail.Name = "lblEmail";
+            lblEmail.Size = new Size(58, 25);
             lblEmail.TabIndex = 4;
+            lblEmail.Text = "Email";
+            // 
+            // txtEmail
+            // 
             txtEmail.BackColor = Color.FromArgb(46, 47, 60);
-            txtEmail.ForeColor = Color.FromArgb(244, 244, 248);
-            txtEmail.Name = "txtEmail";
             txtEmail.BorderStyle = BorderStyle.FixedSingle;
             txtEmail.Font = new Font("Segoe UI", 9.5F);
-            txtEmail.Size = new Size(280, 25);
+            txtEmail.ForeColor = Color.FromArgb(244, 244, 248);
             txtEmail.Location = new Point(160, 98);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new Size(280, 33);
             txtEmail.TabIndex = 5;
-            lblSpecialty.ForeColor = Color.FromArgb(244, 244, 248);
-            lblSpecialty.Name = "lblSpecialty";
+            // 
+            // lblSpecialty
+            // 
             lblSpecialty.AutoSize = true;
-            lblSpecialty.Text = "Specialty";
             lblSpecialty.Font = new Font("Segoe UI", 9.5F);
+            lblSpecialty.ForeColor = Color.FromArgb(244, 244, 248);
             lblSpecialty.Location = new Point(20, 142);
+            lblSpecialty.Name = "lblSpecialty";
+            lblSpecialty.Size = new Size(87, 25);
             lblSpecialty.TabIndex = 6;
+            lblSpecialty.Text = "Specialty";
+            // 
+            // txtSpecialty
+            // 
             txtSpecialty.BackColor = Color.FromArgb(46, 47, 60);
-            txtSpecialty.ForeColor = Color.FromArgb(244, 244, 248);
-            txtSpecialty.Name = "txtSpecialty";
             txtSpecialty.BorderStyle = BorderStyle.FixedSingle;
             txtSpecialty.Font = new Font("Segoe UI", 9.5F);
-            txtSpecialty.Size = new Size(280, 25);
+            txtSpecialty.ForeColor = Color.FromArgb(244, 244, 248);
             txtSpecialty.Location = new Point(160, 138);
+            txtSpecialty.Name = "txtSpecialty";
+            txtSpecialty.Size = new Size(280, 33);
             txtSpecialty.TabIndex = 7;
-            btnSave.Kind = FitZoneGym.Controls.ButtonKind.Primary;
-            btnSave.Name = "btnSave";
-            btnSave.Text = "Save";
-            btnSave.Size = new Size(110, 34);
+            // 
+            // btnSave
+            // 
+            btnSave.BackColor = Color.FromArgb(255, 106, 0);
+            btnSave.FlatAppearance.BorderColor = Color.FromArgb(255, 106, 0);
+            btnSave.FlatAppearance.BorderSize = 0;
+            btnSave.FlatAppearance.MouseDownBackColor = Color.FromArgb(255, 106, 0);
+            btnSave.FlatAppearance.MouseOverBackColor = Color.FromArgb(255, 136, 56);
+            btnSave.FlatStyle = FlatStyle.Flat;
             btnSave.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnSave.Margin = new Padding(0, 0, 8, 0);
+            btnSave.ForeColor = Color.White;
+            btnSave.Kind = FitZoneGym.Controls.ButtonKind.Primary;
             btnSave.Location = new Point(220, 196);
+            btnSave.Margin = new Padding(0, 0, 8, 0);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(110, 34);
             btnSave.TabIndex = 8;
-            btnSave.Click += new System.EventHandler(btnSave_Click);
-            btnCancel.Kind = FitZoneGym.Controls.ButtonKind.Secondary;
-            btnCancel.Name = "btnCancel";
-            btnCancel.Text = "Cancel";
-            btnCancel.Size = new Size(110, 34);
-            btnCancel.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            btnCancel.Margin = new Padding(0, 0, 8, 0);
-            btnCancel.Location = new Point(340, 196);
+            btnSave.Text = "Save";
+            btnSave.UseVisualStyleBackColor = false;
+            btnSave.Click += btnSave_Click;
+            // 
+            // btnCancel
+            // 
+            btnCancel.BackColor = Color.FromArgb(46, 47, 60);
             btnCancel.DialogResult = DialogResult.Cancel;
+            btnCancel.FlatAppearance.BorderColor = Color.FromArgb(58, 60, 76);
+            btnCancel.FlatAppearance.MouseDownBackColor = Color.FromArgb(46, 47, 60);
+            btnCancel.FlatAppearance.MouseOverBackColor = Color.FromArgb(46, 47, 60);
+            btnCancel.FlatStyle = FlatStyle.Flat;
+            btnCancel.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnCancel.ForeColor = Color.FromArgb(244, 244, 248);
+            btnCancel.Location = new Point(340, 196);
+            btnCancel.Margin = new Padding(0, 0, 8, 0);
+            btnCancel.Name = "btnCancel";
+            btnCancel.Size = new Size(110, 34);
             btnCancel.TabIndex = 9;
-            BackColor = Color.FromArgb(24, 25, 33);
-            ForeColor = Color.FromArgb(244, 244, 248);
-            AutoScaleDimensions = new SizeF(96F, 96F);
-            AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(460, 250);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = false;
-            MinimizeBox = false;
-            StartPosition = FormStartPosition.CenterParent;
-            Font = new Font("Segoe UI", 9.5F);
-            Text = "Add Coach";
+            btnCancel.Text = "Cancel";
+            btnCancel.UseVisualStyleBackColor = false;
+            // 
+            // CoachEditForm
+            // 
             AcceptButton = btnSave;
+            AutoScaleDimensions = new SizeF(144F, 144F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.FromArgb(24, 25, 33);
             CancelButton = btnCancel;
+            ClientSize = new Size(460, 250);
             Controls.Add(lblName);
             Controls.Add(txtName);
             Controls.Add(lblContact);
@@ -129,6 +173,14 @@ namespace FitZoneGym.Forms
             Controls.Add(txtSpecialty);
             Controls.Add(btnSave);
             Controls.Add(btnCancel);
+            Font = new Font("Segoe UI", 9.5F);
+            ForeColor = Color.FromArgb(244, 244, 248);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = false;
+            MinimizeBox = false;
+            Name = "CoachEditForm";
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Add Coach";
             ResumeLayout(false);
             PerformLayout();
         }
