@@ -49,3 +49,7 @@ Lahat ng screen (Members, Plans, Staff, Reports, ...) ay nag-inherit sa `ShellFo
 3. **Bawat control** na ginawa sa designer ay dapat may parent (`Controls.Add`). Kapag wala, mawawala ito sa runtime at kapag nag-save ang designer.
 4. Gamitin ang Dock / TableLayoutPanel / FlowLayoutPanel para sa layout, hindi absolute Location, para hindi mapuputol sa ibang DPI/laki ng window.
 5. Ang `Visible` ng Add button ay kinokontrol din ng permission sa code (`Perm.RegisterMembers`, `Perm.ManagePlans`) - Administrator ay nakikita lahat.
+
+## Added in this revision
+- **Print Preview / Print (Reports page):** after "Generate Report", use *Print Preview* to see the report on a white sheet of paper (page navigation, zoom, portrait/landscape, page setup, Print). *Print* opens the Windows print dialog directly. Code: `Helpers/ReportPrinter.cs`, `Forms/ReportPreviewForm`.
+- **Input validation on every form:** `Helpers/InputGuard.cs`. Typing a disallowed character (e.g. a letter in a phone number, a number in a name) is blocked and a warning balloon appears; pasted text is cleaned; fields show a red icon when empty/invalid; Save checks everything again and focuses the first bad field. Applied to Login, Members, Coaches, Plans, Programs, Program weeks, Schedules, Staff, Payments, Registration/Renewal, Enrollment, Attendance, Walk-in check-in and walk-in payment.

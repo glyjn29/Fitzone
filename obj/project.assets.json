@@ -1693,11 +1693,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Administrator\\Downloads\\FitZoneGym_Gymora_final\\FitZoneGym_Gymora 3\\FitZoneGym_Gymora\\FitZoneGym.csproj",
+      "projectUniqueName": "C:\\Users\\Administrator\\Downloads\\Gymora_print_validation\\app\\FitZoneGym.csproj",
       "projectName": "FitZoneGym",
-      "projectPath": "C:\\Users\\Administrator\\Downloads\\FitZoneGym_Gymora_final\\FitZoneGym_Gymora 3\\FitZoneGym_Gymora\\FitZoneGym.csproj",
+      "projectPath": "C:\\Users\\Administrator\\Downloads\\Gymora_print_validation\\app\\FitZoneGym.csproj",
       "packagesPath": "C:\\Users\\Administrator\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Administrator\\Downloads\\FitZoneGym_Gymora_final\\FitZoneGym_Gymora 3\\FitZoneGym_Gymora\\obj\\",
+      "outputPath": "C:\\Users\\Administrator\\Downloads\\Gymora_print_validation\\app\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

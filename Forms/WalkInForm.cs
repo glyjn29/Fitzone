@@ -18,10 +18,16 @@ namespace FitZoneGym.Forms
 
         protected override string NavKey { get { return "walkin"; } }
 
+        private InputGuard _guard;
+
         public WalkInForm()
         {
             PageTitle = "Walk-In Clients";
             if (Ui.IsDesignTime) return;
+
+            _guard = new InputGuard(this)
+                .PersonName(txtName, "Client name", true)
+                .Phone(txtContact, "Contact number", false);
 
             var top = Ui.Row(
                 Ui.Field("Client name", txtName),
@@ -118,6 +124,7 @@ namespace FitZoneGym.Forms
 
         private void CheckIn()
         {
+            if (!_guard.Validate()) return;
             if (!Ui.Run(() => WalkInService.CheckIn(txtName.Text, txtContact.Text))) return;
             txtName.Clear();
             txtContact.Clear();

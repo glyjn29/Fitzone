@@ -8,6 +8,7 @@ namespace FitZoneGym.Forms
     {
         private DataTable _open = new DataTable();
         private bool _busy;
+        private InputGuard _guard;
 
         protected override string NavKey { get { return "pay"; } }
 
@@ -16,6 +17,14 @@ namespace FitZoneGym.Forms
             InitializeComponent();
             cboMethod.SelectedIndex = 0;
             Ui.StyleGrid(dgvHistory);
+            if (Ui.IsDesignTime) return;
+
+            _guard = new InputGuard(this)
+                .Number(numAmount, "Amount")
+                .NotInFuture(dtpDate, "Payment date")
+                .Required(cboMethod, "Payment method")
+                .Reference(txtRef, "Reference number", false)
+                .RequiredWhen(txtRef, "Reference number", () => Convert.ToString(cboMethod.SelectedItem) != "Cash" && Services.Settings.GetBool("RequireReferenceForNonCash", true));
         }
 
         private DataRow Current
@@ -85,6 +94,7 @@ namespace FitZoneGym.Forms
             if (_busy) return;
             var r = Current;
             if (r == null) { Ui.Warn("Select an invoice."); return; }
+            if (!_guard.Validate()) return;
             var p = new Payment
             {
                 InvoiceId = Db.I(r["InvoiceID"]),

@@ -11,6 +11,8 @@ namespace FitZoneGym.Forms
 
         protected override string NavKey { get { return "reg"; } }
 
+        private InputGuard _guard;
+
         public RegistrationForm()
         {
             InitializeComponent();
@@ -20,6 +22,13 @@ namespace FitZoneGym.Forms
 
             _canPay = Session.Current.Can(Perm.RecordPayments);
             foreach (Control c in new Control[] { lblPay, numPay, lblMethod, cboMethod, lblRef, txtRef }) c.Visible = _canPay;
+
+            _guard = new InputGuard(this)
+                .Required(cboPlan, "Membership plan")
+                .Number(numDiscount, "Discount")
+                .Number(numPay, "Initial payment")
+                .Reference(txtRef, "Reference number", false)
+                .RequiredWhen(txtRef, "Reference number", () => numPay.Value > 0m && Convert.ToString(cboMethod.SelectedItem) != "Cash" && Services.Settings.GetBool("RequireReferenceForNonCash", true));
         }
 
         protected override void OnLoad(EventArgs e)
@@ -117,6 +126,7 @@ namespace FitZoneGym.Forms
             string id = memberPicker.SelectedMemberId;
             if (id == null) { Ui.Warn("Search for and select a member first."); return; }
             if (SelectedPlanId == 0) { Ui.Warn("Select a membership plan."); return; }
+            if (!_guard.Validate()) return;
 
             decimal pay = _canPay ? numPay.Value : 0m;
             string method = Convert.ToString(cboMethod.SelectedItem), reference = txtRef.Text;

@@ -5,6 +5,7 @@ namespace FitZoneGym.Forms
     public partial class ProgramWeekEditForm : Form
     {
         private readonly ProgramWeek _week;
+        private readonly InputGuard _guard;
 
         public ProgramWeekEditForm() : this(0, null) { }
 
@@ -13,6 +14,11 @@ namespace FitZoneGym.Forms
             InitializeComponent();
             _week = week ?? new ProgramWeek { ProgramId = programId };
             if (Ui.IsDesignTime) return;
+
+            _guard = new InputGuard(this)
+                .Number(numWeek, "Week number")
+                .Text(txtTitle, "Plan title", true, 100)
+                .Text(txtDetails, "Details", false, 1000);
 
             Text = week == null ? "Add Week" : "Edit Week";
             if (week != null)
@@ -25,6 +31,7 @@ namespace FitZoneGym.Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (!_guard.Validate()) return;
             _week.WeekNo = (int)numWeek.Value;
             _week.Title = txtTitle.Text;
             _week.Details = txtDetails.Text;

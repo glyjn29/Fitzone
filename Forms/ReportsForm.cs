@@ -24,7 +24,35 @@ namespace FitZoneGym.Forms
                 string[] money = { "Amount", "Charged", "Paid", "Balance", "Total Due", "Fee", "Prorated", "Discount", "Fees", "Total", "Rate" };
                 Ui.Bind(dgvReport, r.Data, null, money, dates);
                 lblSummary.Text = r.Summary + (r.Data.Rows.Count == 0 ? "   (no records in this period)" : "");
+                _title = (string)cboType.SelectedItem;
+                _summary = lblSummary.Text;
+                _period = dtpFrom.Value.Date.ToString("MMM d, yyyy") + " - " + dtpTo.Value.Date.ToString("MMM d, yyyy");
+                btnPreview.Enabled = btnPrint.Enabled = true;
             });
+        }
+
+        private string _title = "", _period = "", _summary = "";
+
+        private ReportPrinter BuildPrinter()
+        {
+            return ReportPrinter.FromGrid(dgvReport, _title, _period, _summary, Session.Current == null ? "" : Session.Current.FullName);
+        }
+
+        // Opens the white-paper preview (what you see is what the printer prints).
+        private void btnPreview_Click(object sender, EventArgs e)
+        {
+            Ui.Run(() =>
+            {
+                using (var printer = BuildPrinter())
+                using (var f = new ReportPreviewForm(printer))
+                    f.ShowDialog(this);
+            });
+        }
+
+        // Prints straight away through the Windows print dialog.
+        private void btnPrint_Click(object sender, EventArgs e)
+        {
+            Ui.Run(() => { using (var printer = BuildPrinter()) printer.PrintWithDialog(this); });
         }
     }
 }

@@ -1,74 +1,74 @@
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\FitZoneGym.exe
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\FitZoneGym.deps.json
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\FitZoneGym.runtimeconfig.json
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\FitZoneGym.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\FitZoneGym.pdb
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Azure.Core.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Azure.Identity.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.Bcl.AsyncInterfaces.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.Data.SqlClient.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.Identity.Client.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.Identity.Client.Extensions.Msal.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Abstractions.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Logging.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Tokens.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\Microsoft.SqlServer.Server.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\System.ClientModel.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\System.IdentityModel.Tokens.Jwt.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\System.Memory.Data.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\System.Runtime.Caching.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\de\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\es\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\fr\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\it\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\ja\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\ko\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\pt-BR\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\ru\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\zh-Hans\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\zh-Hant\Microsoft.Data.SqlClient.resources.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.csproj.AssemblyReference.cache
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.DashboardForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.LoginForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.LogoutDialog.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.MemberEditForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.MembersForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.PaymentsForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.PlanEditForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.PlansForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.RegistrationForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ReportsForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ShellForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.StaffEditForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.StaffForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.WalkInPaymentForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Properties.Resources.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.csproj.GenerateResource.cache
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.AssemblyInfoInputs.cache
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.AssemblyInfo.cs
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.csproj.CoreCompileInputs.cache
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.csproj.Up2Date
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\refint\FitZoneGym.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.pdb
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.genruntimeconfig.cache
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\ref\FitZoneGym.dll
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.AttendanceForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.CoachEditForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.EnrollForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramEditForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramsForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramWeekEditForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramWeeksForm.resources
-C:\Users\Administrator\Downloads\FitZoneGym_Gymora_final\FitZoneGym_Gymora 3\FitZoneGym_Gymora\obj\Debug\net8.0-windows\FitZoneGym.Forms.ScheduleEditForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\FitZoneGym.exe
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\FitZoneGym.deps.json
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\FitZoneGym.runtimeconfig.json
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\FitZoneGym.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\FitZoneGym.pdb
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Azure.Core.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Azure.Identity.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.Data.SqlClient.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.Identity.Client.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.Identity.Client.Extensions.Msal.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Abstractions.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.IdentityModel.JsonWebTokens.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Logging.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.IdentityModel.Tokens.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\Microsoft.SqlServer.Server.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\System.ClientModel.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\System.Memory.Data.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\System.Runtime.Caching.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\de\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\es\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\fr\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\it\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\ja\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\ko\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\pt-BR\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\ru\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\zh-Hans\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\zh-Hant\Microsoft.Data.SqlClient.resources.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\runtimes\unix\lib\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\Microsoft.Data.SqlClient.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\runtimes\win-arm\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\bin\Debug\net8.0-windows\runtimes\win\lib\net8.0\System.Runtime.Caching.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.csproj.AssemblyReference.cache
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.AttendanceForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.CoachEditForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.DashboardForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.EnrollForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.LoginForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.LogoutDialog.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.MemberEditForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.MembersForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.PaymentsForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.PlanEditForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.PlansForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramEditForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramsForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramWeekEditForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.ProgramWeeksForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.RegistrationForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.ReportsForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.ScheduleEditForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.ShellForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.StaffEditForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.StaffForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Forms.WalkInPaymentForm.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.Properties.Resources.resources
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.csproj.GenerateResource.cache
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.AssemblyInfoInputs.cache
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.AssemblyInfo.cs
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.csproj.Up2Date
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\refint\FitZoneGym.dll
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.pdb
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\FitZoneGym.genruntimeconfig.cache
+C:\Users\Administrator\Downloads\Gymora_print_validation\app\obj\Debug\net8.0-windows\ref\FitZoneGym.dll

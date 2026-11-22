@@ -9,12 +9,19 @@ namespace FitZoneGym.Forms
         private DataTable _programs = new DataTable();
         private DataTable _schedules = new DataTable();
 
+        private readonly InputGuard _guard;
+
         public EnrollForm()
         {
             InitializeComponent();
             if (Ui.IsDesignTime) return;
 
             dtpStart.MinDate = DateTime.Today;
+            _guard = new InputGuard(this)
+                .Required(cboProgram, "Program")
+                .Required(cboSchedule, "Schedule")
+                .NotInPast(dtpStart, "Start date")
+                .Number(numDiscount, "Discount");
             _programs = ProgramService.List(true);
             foreach (DataRow r in _programs.Rows)
                 cboProgram.Items.Add(Db.S(r["ProgramName"]) + "  -  " + Db.I(r["DurationWeeks"]) + " wk(s)  -  " + Ui.Money(Db.ToDec(r["Fee"])));
@@ -84,6 +91,7 @@ namespace FitZoneGym.Forms
 
         private void btnEnroll_Click(object sender, EventArgs e)
         {
+            if (!_guard.Validate()) return;
             string memberId = memberPicker.SelectedMemberId;
             var sched = CurrentSchedule();
             int scheduleId = sched == null ? 0 : Db.I(sched["ScheduleID"]);

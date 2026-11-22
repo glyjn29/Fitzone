@@ -62,6 +62,9 @@
     <Compile Update="Forms\RegistrationForm.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\ReportPreviewForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\ReportsForm.cs">
       <SubType>Form</SubType>
     </Compile>

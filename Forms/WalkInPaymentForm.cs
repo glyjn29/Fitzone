@@ -6,11 +6,18 @@ namespace FitZoneGym.Forms
     {
         private readonly int _visitId;
         private bool _busy;
+        private readonly InputGuard _guard;
 
         public WalkInPaymentForm()
         {
             InitializeComponent();
             cboMethod.SelectedIndex = 0;
+            if (Ui.IsDesignTime) return;
+
+            _guard = new InputGuard(this)
+                .Required(cboMethod, "Payment method")
+                .Reference(txtRef, "Reference number", false)
+                .RequiredWhen(txtRef, "Reference number", () => Convert.ToString(cboMethod.SelectedItem) != "Cash" && Services.Settings.GetBool("RequireReferenceForNonCash", true));
         }
 
         public WalkInPaymentForm(int visitId, string clientName, WalkInBill bill) : this()
@@ -24,6 +31,7 @@ namespace FitZoneGym.Forms
         private void btnConfirm_Click(object sender, EventArgs e)
         {
             if (_busy) return;
+            if (!_guard.Validate()) return;
             _busy = true;
             btnConfirm.Enabled = false;
             try

@@ -6,6 +6,7 @@ namespace FitZoneGym.Forms
     public partial class ScheduleEditForm : Form
     {
         private readonly ProgramSchedule _sched;
+        private readonly InputGuard _guard;
 
         public ScheduleEditForm() : this(null) { }
 
@@ -14,6 +15,12 @@ namespace FitZoneGym.Forms
             InitializeComponent();
             _sched = sched ?? new ProgramSchedule();
             if (Ui.IsDesignTime) return;
+
+            _guard = new InputGuard(this)
+                .Required(cboProgram, "Program")
+                .Required(cboCoach, "Coach")
+                .Required(cboDay, "Day")
+                .Number(numSlots, "Slots");
 
             Text = sched == null ? "Add Schedule" : "Edit Schedule";
 
@@ -42,6 +49,13 @@ namespace FitZoneGym.Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
+            if (!_guard.Validate()) return;
+            if (dtpEnd.Value.TimeOfDay <= dtpStart.Value.TimeOfDay)
+            {
+                dtpEnd.Focus();
+                InputGuard.Warn(dtpEnd, "End time must be later than the start time.");
+                return;
+            }
             _sched.ProgramId = IdOf(cboProgram);
             _sched.CoachId = IdOf(cboCoach);
             _sched.Day = Convert.ToString(cboDay.SelectedItem);

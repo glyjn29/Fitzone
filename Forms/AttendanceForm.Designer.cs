@@ -260,7 +260,7 @@ namespace FitZoneGym.Forms
             Name = "AttendanceForm";
             StartPosition = FormStartPosition.CenterParent;
             Text = "Attendance";
-            
+            Load += AttendanceForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvAttendance).EndInit();
             ResumeLayout(false);
             PerformLayout();

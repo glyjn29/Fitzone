@@ -17,10 +17,16 @@ namespace FitZoneGym.Forms
             }
         }
 
+        private InputGuard _guard;
+
         public LoginForm()
         {
             InitializeComponent();
             if (Ui.IsDesignTime) return;
+
+            _guard = new InputGuard(this)
+                .Username(txtUser, "Username", true)
+                .Password(txtPass, "Password", true, false);
 
             _lock.Tick += (s, e) =>
             {
@@ -55,6 +61,7 @@ namespace FitZoneGym.Forms
         private void btnLogin_Click(object sender, EventArgs e)
         {
             lblMessage.Text = "";
+            if (!_guard.Validate()) return;
             try
             {
                 AuthService.Login(txtUser.Text, txtPass.Text);

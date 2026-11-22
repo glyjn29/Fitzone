@@ -7,7 +7,7 @@ namespace FitZoneGym.Forms
     public partial class MemberEditForm : Form
     {
         private readonly string _memberId;
-        private readonly ErrorProvider _err = new ErrorProvider();
+        private readonly InputGuard _guard;
         private DataTable _plans;
         private string _storedPhoto;
         private string _newPhoto;
@@ -25,6 +25,15 @@ namespace FitZoneGym.Forms
             dtpBirth.Value = DateTime.Today.AddYears(-25);
             dtpBirth.Checked = false;
             if (Ui.IsDesignTime) return;
+
+            _guard = new InputGuard(this)
+                .PersonName(txtName, "Full name", true)
+                .Phone(txtContact, "Contact number", true)
+                .Email(txtEmail, "Email address", false)
+                .Date(dtpBirth, "Birth date", () => dtpBirth.Checked ? DateTime.Today.AddYears(-110) : (DateTime?)null,
+                      () => dtpBirth.Checked ? DateTime.Today : (DateTime?)null, "Birth date is not realistic (over 110 years ago).", "Birth date cannot be in the future.")
+                .Text(txtAddress, "Address", false, 250)
+                .Text(txtNotes, "Notes", false, 500);
 
             Text = memberId == null ? "Add Member" : "Edit Member - " + memberId;
             if (memberId == null)
@@ -117,11 +126,7 @@ namespace FitZoneGym.Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            _err.Clear();
-            bool ok = true;
-            if (string.IsNullOrWhiteSpace(txtName.Text)) { _err.SetError(txtName, "Full name is required."); ok = false; }
-            if (string.IsNullOrWhiteSpace(txtContact.Text)) { _err.SetError(txtContact, "Contact number is required."); ok = false; }
-            if (!ok) return;
+            if (!_guard.Validate()) return;
 
             var m = new Member
             {

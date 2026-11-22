@@ -7,6 +7,8 @@ namespace FitZoneGym.Forms
     {
         private readonly int _enrollmentId;
 
+        private InputGuard _guard;
+
         public AttendanceForm() : this(0, "", "", false) { }
 
         public AttendanceForm(int enrollmentId, string memberName, string programName, bool canEdit)
@@ -15,6 +17,9 @@ namespace FitZoneGym.Forms
             _enrollmentId = enrollmentId;
             if (Ui.IsDesignTime) return;
 
+            _guard = new InputGuard(this)
+                .Required(cboStatus, "Status")
+                .Text(txtNotes, "Notes", false, 200);
             lblInfo.Text = memberName + "  -  " + programName;
             dtpDate.Value = DateTime.Today;
             dtpDate.MaxDate = DateTime.Today;
@@ -53,6 +58,7 @@ namespace FitZoneGym.Forms
 
         private void btnRecord_Click(object sender, EventArgs e)
         {
+            if (!_guard.Validate()) return;
             if (!Ui.Run(() => EnrollmentService.Mark(_enrollmentId, dtpDate.Value.Date, Convert.ToString(cboStatus.SelectedItem), txtNotes.Text))) return;
             txtNotes.Clear();
             LoadData();
@@ -64,6 +70,11 @@ namespace FitZoneGym.Forms
             int id = Db.I(dgvAttendance.CurrentRow.Cells["AttendanceID"].Value);
             if (!Ui.Confirm("Remove this attendance record?")) return;
             if (Ui.Run(() => EnrollmentService.RemoveAttendance(id))) LoadData();
+        }
+
+        private void AttendanceForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
